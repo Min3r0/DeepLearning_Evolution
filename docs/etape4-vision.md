@@ -14,7 +14,7 @@ statut: terminé
 > **En une phrase**
 > La proie ne reçoit plus 28 capteurs préparés à la main mais une **image** de 32 × 32 pixels du monde autour d'elle (3 canaux : graines, obstacles, prédateurs). Un **[réseau convolutif](cnn.md)** apprend seul à y repérer ce qui compte, avec le **même algorithme PPO** que l'[étape 3](etape3-renforcement.md). Sur les mêmes 50 épisodes de test, elle mange **27,0 graines** par épisode, contre **14,6** pour l'agent à capteurs de l'étape 3 et **24,5** pour un MLP qui reçoit les mêmes pixels.
 
-**Projet :** [Projet Écosystème - MOC](projet-ecosysteme-moc.md) · **Étape précédente :** [Écosystème - Étape 3 - Apprentissage par renforcement](etape3-renforcement.md) · **Concepts :** [CNN](cnn.md), [Apprentissage par renforcement](apprentissage-renforcement.md), [Perceptron multicouche (MLP)](perceptron-multicouche-mlp.md), [Rétropropagation](retropropagation.md), [Tensor (PyTorch)](tensor-pytorch.md)
+**Projet :** [Projet Écosystème - MOC](projet-ecosysteme-moc.md) · **Étape précédente :** [Écosystème - Étape 3 - Apprentissage par renforcement](etape3-renforcement.md) · **Étape suivante :** [Écosystème - Étape 5 - Mémoire et saisons](etape5-memoire.md) · **Concepts :** [CNN](cnn.md), [Apprentissage par renforcement](apprentissage-renforcement.md), [Perceptron multicouche (MLP)](perceptron-multicouche-mlp.md), [Rétropropagation](retropropagation.md), [Tensor (PyTorch)](tensor-pytorch.md)
 **Code :** [`projet_ecosysteme/etape4_vision/`](../projet_ecosysteme/etape4_vision) (PR #13)
 
 ![eco4_visualiseur](assets/eco4_visualiseur.png)
