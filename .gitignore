@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Outils
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Obsidian (le coffre local n'est pas versionné, seules les notes exportées dans docs/ le sont)
+.obsidian/
+_to_delete/
+
+# Sorties temporaires des scripts (les résultats de référence « resultats/ » sont versionnés)
+resultats_*/
+resultats_visuel/
