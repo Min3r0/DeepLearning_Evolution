@@ -42,6 +42,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
           cache-dependency-path: requirements*.txt
+      # PyTorch en version CPU (≈ 200 Mo au lieu de plusieurs Go avec CUDA), installé avant le reste
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements-dev.txt
       # Chaque étape a ses propres modules (config.py, monde.py…) : une session pytest par étape.
       - name: Tests par étape
