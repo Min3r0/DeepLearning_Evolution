@@ -9,6 +9,7 @@ rédigées apparaissent en *italique*.
 - [Carte du projet](projet-ecosysteme-moc.md) — parcours des 7 étapes, organisation, conventions
 - [Étape 1 — Neuroévolution](etape1-neuroevolution.md) — MLP + algorithme génétique, de 5,7 à 34 graines en 60 générations
 - [Étape 2 — Proies et prédateurs](etape2-proies-predateurs.md) — évolution continue sans fitness, fuite et poursuite émergentes
+- [Étape 3 — Apprentissage par renforcement](etape3-renforcement.md) — DQN puis PPO en PyTorch, comparés à la neuroévolution
 
 ## Fiches de cours
 
@@ -20,5 +21,10 @@ rédigées apparaissent en *italique*.
 - [Neuroévolution](neuroevolution.md)
 - [Co-évolution](co-evolution.md)
 - [Lotka-Volterra](lotka-volterra.md)
+- [Apprentissage par renforcement](apprentissage-renforcement.md)
+- [Fonction de perte](fonction-perte.md)
+- [Rétropropagation](retropropagation.md)
+- [Descente de gradient](descente-gradient.md)
+- [Optimiseur (torch.optim)](optimiseur-torch-optim.md)
 
 Les figures sont dans [`assets/`](assets/).

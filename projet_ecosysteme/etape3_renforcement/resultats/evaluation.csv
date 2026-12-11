@@ -149,3 +149,103 @@ DQN,46,11,641,prédation,6.0
 DQN,47,19,1000,temps,19.0
 DQN,48,20,1000,temps,20.0
 DQN,49,4,622,prédation,-1.0
+PPO,0,11,1000,temps,11.0
+PPO,1,22,1000,temps,22.0
+PPO,2,14,1000,temps,14.0
+PPO,3,8,404,prédation,3.0
+PPO,4,4,194,prédation,-1.0
+PPO,5,6,111,prédation,1.0
+PPO,6,7,511,prédation,2.0
+PPO,7,23,1000,temps,23.0
+PPO,8,18,1000,temps,18.0
+PPO,9,16,1000,temps,16.0
+PPO,10,10,479,prédation,5.0
+PPO,11,20,1000,temps,20.0
+PPO,12,12,1000,temps,12.0
+PPO,13,11,412,prédation,6.0
+PPO,14,11,1000,temps,11.0
+PPO,15,18,1000,temps,18.0
+PPO,16,27,1000,temps,27.0
+PPO,17,16,1000,temps,16.0
+PPO,18,17,1000,temps,17.0
+PPO,19,11,1000,temps,11.0
+PPO,20,17,617,prédation,12.0
+PPO,21,24,1000,temps,24.0
+PPO,22,20,1000,temps,20.0
+PPO,23,15,1000,temps,15.0
+PPO,24,10,945,prédation,5.0
+PPO,25,6,160,prédation,1.0
+PPO,26,8,440,prédation,3.0
+PPO,27,7,233,prédation,2.0
+PPO,28,9,470,prédation,4.0
+PPO,29,14,811,prédation,9.0
+PPO,30,22,1000,temps,22.0
+PPO,31,19,1000,temps,19.0
+PPO,32,20,1000,temps,20.0
+PPO,33,5,185,prédation,0.0
+PPO,34,22,1000,temps,22.0
+PPO,35,19,1000,temps,19.0
+PPO,36,9,454,prédation,4.0
+PPO,37,22,1000,temps,22.0
+PPO,38,7,382,prédation,2.0
+PPO,39,19,958,prédation,14.0
+PPO,40,9,1000,temps,9.0
+PPO,41,22,1000,temps,22.0
+PPO,42,21,1000,temps,21.0
+PPO,43,7,505,prédation,2.0
+PPO,44,2,141,prédation,-3.0
+PPO,45,10,599,prédation,5.0
+PPO,46,19,1000,temps,19.0
+PPO,47,25,906,prédation,20.0
+PPO,48,16,856,prédation,11.0
+PPO,49,25,1000,temps,25.0
+PPO (tirage),0,15,1000,temps,15.0
+PPO (tirage),1,17,1000,temps,17.0
+PPO (tirage),2,27,1000,temps,27.0
+PPO (tirage),3,27,1000,temps,27.0
+PPO (tirage),4,4,227,prédation,-1.0
+PPO (tirage),5,4,105,prédation,-1.0
+PPO (tirage),6,5,452,prédation,0.0
+PPO (tirage),7,7,225,prédation,2.0
+PPO (tirage),8,30,1000,temps,30.0
+PPO (tirage),9,19,743,prédation,14.0
+PPO (tirage),10,22,864,prédation,17.0
+PPO (tirage),11,21,700,prédation,16.0
+PPO (tirage),12,18,588,prédation,13.0
+PPO (tirage),13,6,109,prédation,1.0
+PPO (tirage),14,21,605,prédation,16.0
+PPO (tirage),15,20,1000,temps,20.0
+PPO (tirage),16,25,1000,prédation,20.0
+PPO (tirage),17,13,1000,temps,13.0
+PPO (tirage),18,16,1000,temps,16.0
+PPO (tirage),19,15,1000,temps,15.0
+PPO (tirage),20,24,1000,temps,24.0
+PPO (tirage),21,16,616,prédation,11.0
+PPO (tirage),22,23,879,prédation,18.0
+PPO (tirage),23,27,1000,temps,27.0
+PPO (tirage),24,5,315,prédation,0.0
+PPO (tirage),25,7,214,prédation,2.0
+PPO (tirage),26,19,1000,temps,19.0
+PPO (tirage),27,20,1000,temps,20.0
+PPO (tirage),28,18,1000,temps,18.0
+PPO (tirage),29,2,196,prédation,-3.0
+PPO (tirage),30,26,1000,temps,26.0
+PPO (tirage),31,22,1000,temps,22.0
+PPO (tirage),32,19,733,prédation,14.0
+PPO (tirage),33,5,179,prédation,0.0
+PPO (tirage),34,18,1000,temps,18.0
+PPO (tirage),35,17,1000,temps,17.0
+PPO (tirage),36,7,1000,temps,7.0
+PPO (tirage),37,9,1000,temps,9.0
+PPO (tirage),38,20,1000,temps,20.0
+PPO (tirage),39,10,618,prédation,5.0
+PPO (tirage),40,12,657,prédation,7.0
+PPO (tirage),41,12,632,prédation,7.0
+PPO (tirage),42,23,1000,temps,23.0
+PPO (tirage),43,8,453,prédation,3.0
+PPO (tirage),44,25,989,prédation,20.0
+PPO (tirage),45,23,1000,temps,23.0
+PPO (tirage),46,13,563,prédation,8.0
+PPO (tirage),47,17,1000,temps,17.0
+PPO (tirage),48,25,1000,temps,25.0
+PPO (tirage),49,19,703,prédation,14.0

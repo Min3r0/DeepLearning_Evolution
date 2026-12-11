@@ -29,8 +29,8 @@ statut: terminé
 | **Fonctions d'activation** ([Fonction d'activation](fonction-activation.md)) | `tanh` sur la couche cachée et sur la rotation (sortie dans [−1, 1]), `sigmoïde` sur la vitesse (sortie dans [0, 1]) |
 | **Poids = paramètres = génome** | les 218 poids d'un cerveau, mis à plat dans un vecteur, que l'on mute et que l'on croise |
 | **Calcul vectorisé sur un batch** | toute la population est calculée en une seule opération `einsum` : même idée que les batchs d'un [Tensor (PyTorch)](tensor-pytorch.md) |
-| **Optimisation sans gradient** | l'algorithme génétique (`evolution.py`) remplace la *Rétropropagation* |
-| **Fonction objectif** (fitness) | l'équivalent « à maximiser » d'une *Fonction de perte* |
+| **Optimisation sans gradient** | l'algorithme génétique (`evolution.py`) remplace la [Rétropropagation](retropropagation.md) |
+| **Fonction objectif** (fitness) | l'équivalent « à maximiser » d'une [Fonction de perte](fonction-perte.md) |
 | **Comportement émergent** | se tourner vers la graine, contourner les rochers : rien de tout ça n'est programmé |
 
 ---
@@ -179,7 +179,7 @@ Le bonus de survie vaut au plus 0,5, moins qu'une graine. Il ne sert qu'à **dé
 
 > [!NOTE]
 > **Pourquoi ça marche sans gradient ?**
-> La sélection joue le rôle du gradient. Une mutation qui améliore le comportement augmente les chances de l'enfant d'être choisi comme parent, donc elle se **propage** dans la population. Une mutation néfaste disparaît. C'est une **recherche aléatoire guidée par la performance**. Elle est beaucoup moins efficace que la *Rétropropagation* pour de gros réseaux, mais elle n'a besoin ni d'une fonction dérivable ni d'une « bonne réponse » à imiter. Voir [Neuroévolution](neuroevolution.md).
+> La sélection joue le rôle du gradient. Une mutation qui améliore le comportement augmente les chances de l'enfant d'être choisi comme parent, donc elle se **propage** dans la population. Une mutation néfaste disparaît. C'est une **recherche aléatoire guidée par la performance**. Elle est beaucoup moins efficace que la [Rétropropagation](retropropagation.md) pour de gros réseaux, mais elle n'a besoin ni d'une fonction dérivable ni d'une « bonne réponse » à imiter. Voir [Neuroévolution](neuroevolution.md).
 
 ---
 

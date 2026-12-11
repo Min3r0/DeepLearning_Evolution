@@ -4,6 +4,7 @@ aliases: [Projet Écosystème, Projet fil rouge, Écosystème]
 tags: [projet, moc, deep-learning, ecosysteme]
 type: projet
 créé: 2026-10-27
+modifié: 2026-12-11
 statut: en cours
 ---
 
@@ -20,10 +21,10 @@ statut: en cours
 |---|-------|-------------------|------------------|--------|
 | 1 | [Écosystème - Étape 1 - Neuroévolution](etape1-neuroevolution.md) | MLP 15→12→2, poids évolués par algorithme génétique | [Perceptron multicouche (MLP)](perceptron-multicouche-mlp.md), [Fonction d'activation](fonction-activation.md), [Neuroévolution](neuroevolution.md) | ✅ 2026-10-27 |
 | 2 | [Écosystème - Étape 2 - Proies et prédateurs](etape2-proies-predateurs.md) | deux espèces, reproduction naturelle continue (copies mutées), prairie à production fixe | [Lotka-Volterra](lotka-volterra.md), [Co-évolution](co-evolution.md), fitness implicite | ✅ 2026-10-27 |
-| 3 | Apprentissage par renforcement | DQN puis PPO, en PyTorch | *Fonction de perte*, *Rétropropagation*, *Descente de gradient*, *Optimiseur (torch.optim)* | ⏳ |
+| 3 | [Écosystème - Étape 3 - Apprentissage par renforcement](etape3-renforcement.md) | une proie apprend par récompenses : DQN puis PPO (PyTorch), face aux prédateurs évolués de l'étape 2 | [Apprentissage par renforcement](apprentissage-renforcement.md), [Fonction de perte](fonction-perte.md), [Rétropropagation](retropropagation.md), [Descente de gradient](descente-gradient.md), [Optimiseur (torch.optim)](optimiseur-torch-optim.md) | ✅ 2026-12-11 |
 | 4 | Vision par pixels | CNN sur une image locale du monde | *CNN* | ⏳ |
 | 5 | Mémoire & saisons | GRU / LSTM | *RNN*, *LSTM* | ⏳ |
-| 6 | Neural Cellular Automata | organisme qui pousse et se régénère | *CNN*, *Rétropropagation* | ⏳ |
+| 6 | Neural Cellular Automata | organisme qui pousse et se régénère | *CNN*, [Rétropropagation](retropropagation.md) | ⏳ |
 | 7 | World model | VAE + RNN, la créature « rêve » | *Autoencodeur* | ⏳ |
 
 ```mermaid
@@ -37,7 +38,15 @@ flowchart LR
     E6["6 · Neural Cellular Automata"]
     style E1 fill:#3a9d5d,color:#fff
     style E2 fill:#3a9d5d,color:#fff
+    style E3 fill:#3a9d5d,color:#fff
 ```
+
+## Résultats en bref
+| Étape | Résultat clé |
+|---|---|
+| 1 | de 5,7 à 34 graines par vie en 60 générations ; réflexe « vers la graine » de 0,37 à 0,96 |
+| 2 | fuite (−0,64) et poursuite (+0,40) émergentes sans fitness ; oscillations de Lotka-Volterra ; course aux armements |
+| 3 | sur 50 épisodes de test identiques : hasard 1,2 · neuroévolution (proies de l'étape 2) 8,1 · **DQN 11,4** · **PPO 14,6** graines |
 
 ## Organisation des fichiers
 
@@ -49,21 +58,28 @@ DeepLearning_Evolution/
 │   │   ├── main.py  entrainement.py  figures.py  requirements.txt
 │   │   ├── resultats/   (stats.csv, champions.npz, population_finale.npz)
 │   │   └── tests/
-│   └── etape2_predateurs/            ← code Python de l'étape 2
-│       ├── config.py  monde.py  cerveau.py  mesures.py
-│       ├── main.py  simulation_longue.py  duels.py  figures.py
-│       ├── resultats/   (stats.csv, etat_final.npz, film.npz, fossiles/, duels.csv)
+│   ├── etape2_predateurs/            ← code Python de l'étape 2
+│   │   ├── config.py  monde.py  cerveau.py  mesures.py
+│   │   ├── main.py  simulation_longue.py  duels.py  figures.py
+│   │   ├── resultats/   (stats.csv, etat_final.npz, film.npz, fossiles/, duels.csv)
+│   │   └── tests/
+│   └── etape3_renforcement/          ← code Python de l'étape 3 (PyTorch)
+│       ├── config.py  environnement.py  reseaux.py  dqn.py  ppo.py
+│       ├── evaluation.py  figures.py  main.py  extraire_cerveaux.py
+│       ├── resultats/   (dqn.pt, ppo.pt, *_episodes.csv, *_pertes.csv, evaluation.csv, cerveaux_etape2.npz)
 │       └── tests/
 └── docs/                             ← notes (exportées du coffre Obsidian)
     ├── projet-ecosysteme-moc.md      ← cette note
-    ├── etape1-neuroevolution.md · etape2-proies-predateurs.md
+    ├── etape1-neuroevolution.md · etape2-proies-predateurs.md · etape3-renforcement.md
     ├── neuroevolution.md · lotka-volterra.md · co-evolution.md   ← fiches concept
-    └── assets/eco1_*.png|gif · eco2_*.png|gif                    ← figures
+    ├── apprentissage-renforcement.md · fonction-perte.md · retropropagation.md
+    │   descente-gradient.md · optimiseur-torch-optim.md          ← fiches concept (étape 3)
+    └── assets/eco1_* · eco2_* · eco3_* (png|gif)                 ← figures
 ```
 
 ## Conventions du projet
-- **Dépendances** : `numpy`, `pygame-ce`, `matplotlib`, `pillow` (même `.venv` pour toutes les étapes).
+- **Dépendances** : `numpy`, `pygame-ce`, `matplotlib`, `pillow` (même `.venv` pour toutes les étapes), plus `torch` à partir de l'étape 3 (version CPU : `pip install torch --index-url https://download.pytorch.org/whl/cpu`).
 - **Langue** : code et commentaires en français, pour que le code se lise comme la doc.
-- **Reproductibilité** : graine aléatoire fixée dans `config.py` (`GRAINE_ALEATOIRE = 42`). Les résultats documentés peuvent donc être reproduits à l'identique.
+- **Reproductibilité** : graine aléatoire fixée dans `config.py` (`GRAINE_ALEATOIRE = 42`). Les résultats documentés peuvent donc être reproduits à l'identique (à l'étape 3 : `torch.manual_seed(42)` et un seul fil de calcul PyTorch).
 - **Documentation** : chaque étape a sa note (objectif, règles, code, résultats chiffrés, expériences à tenter), et chaque action est consignée dans *Historique du projet Deep Learning*.
 - **Figures** : préfixe `eco<numéro d'étape>_` dans `docs/assets/`.
