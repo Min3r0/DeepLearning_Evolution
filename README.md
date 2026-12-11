@@ -19,7 +19,7 @@ l'apprentissage se produire à l'écran.
 |---|-------|-------------------|---------|--------|
 | 1 | [Neuroévolution](projet_ecosysteme/etape1_neuroevolution) | MLP 15→12→2, poids évolués par algorithme génétique | MLP, fonctions d'activation, neuroévolution | ✅ |
 | 2 | [Proies et prédateurs](projet_ecosysteme/etape2_predateurs) | deux espèces, reproduction continue (copies mutées) | Lotka-Volterra, co-évolution | ✅ |
-| 3 | [Apprentissage par renforcement](projet_ecosysteme/etape3_renforcement) | DQN puis PPO, en PyTorch | perte, rétropropagation, descente de gradient | 🚧 DQN |
+| 3 | [Apprentissage par renforcement](projet_ecosysteme/etape3_renforcement) | DQN puis PPO, en PyTorch | perte, rétropropagation, descente de gradient | ✅ |
 | 4 | Vision par pixels | CNN sur une image locale du monde | CNN | ⏳ |
 | 5 | Mémoire & saisons | GRU / LSTM | RNN, LSTM | ⏳ |
 | 6 | Neural Cellular Automata | organisme qui pousse et se régénère | CNN, rétropropagation | ⏳ |
@@ -35,7 +35,7 @@ l'apprentissage se produire à l'écran.
 
 - **Étape 3** — une seule proie apprend par **renforcement** (récompense +1 par graine, −5 si elle meurt),
   face aux prédateurs évolués de l'étape 2. Après 1 M de pas (≈ 5 min CPU), **DQN** mange **11,4 graines**
-  par épisode de test, contre 8,1 pour les proies évoluées de l'étape 2 et 1,2 au hasard.
+  par épisode de test et **PPO 14,6** (2 M de pas, ≈ 4 min), contre 8,1 pour les proies évoluées de l'étape 2 et 1,2 au hasard.
 
 Le détail (règles, code, chiffres, figures) est dans la [documentation](docs/README.md).
 
@@ -57,9 +57,9 @@ python main.py --charger resultats/population_finale.npz  # population déjà en
 cd ../etape2_predateurs
 python main.py --charger resultats/etat_final.npz
 
-# Étape 3 : la proie entraînée par renforcement (DQN)
+# Étape 3 : la proie entraînée par renforcement (PyTorch)
 cd ../etape3_renforcement
-python main.py
+python main.py --agent ppo
 ```
 
 > [!NOTE]

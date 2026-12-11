@@ -5,6 +5,7 @@ Figures de documentation de l'étape 3 (préfixe eco3_), à partir des fichiers 
 
     eco3_apprentissage.png   graines mangées par épisode pendant l'entraînement (DQN, PPO s'il existe)
     eco3_dqn_perte.png       perte de Huber et valeur Q moyenne pendant l'entraînement de DQN
+    eco3_ppo_mesures.png     perte du critique, entropie de la politique et fraction de ratios « clippés » (PPO)
     eco3_comparaison.png     hasard / neuroévolution / DQN / PPO sur les mêmes 50 épisodes de test
     eco3_trajectoires.png    trajectoires de la proie sur trois épisodes de test
     eco3_reflexes.png        action préférée quand une graine ou un prédateur est vu sur chaque rayon
@@ -24,7 +25,7 @@ from evaluation import evaluer
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(ICI, "resultats")
-COULEURS = {"hasard": "#9aa0a6", "neuroévolution": "#3a9d5d", "DQN": "#2f6fd0", "PPO": "#c0502f"}
+COULEURS = {"hasard": "#9aa0a6", "neuroévolution": "#3a9d5d", "DQN": "#2f6fd0", "PPO": "#c0502f", "PPO (tirage)": "#e08a5c"}
 
 
 def lire(chemin):
@@ -82,14 +83,27 @@ def fig_dqn_perte(sortie):
     fig.tight_layout(); fig.savefig(sortie, dpi=120); plt.close(fig)
 
 
+def fig_ppo_mesures(sortie):
+    M = lire(os.path.join(RES, "ppo_pertes.csv"))
+    fig, axes = plt.subplots(1, 3, figsize=(14, 3.8))
+    for ax, (cle, titre) in zip(axes, (("critique", "Perte du critique (V(s) − retour)²"),
+                                       ("entropie", "Entropie de la politique (max ln 6 = 1,79)"),
+                                       ("fraction_clip", "Fraction des ratios hors de [0,8 ; 1,2]"))):
+        ax.plot(M["pas"] / 1e6, M[cle], color="#ddb", lw=.6)
+        ax.plot(M["pas"][19:] / 1e6, moyenne_glissante(M[cle], 20), color=COULEURS["PPO"], lw=1.6)
+        ax.set_title(titre, fontsize=10); ax.set_xlabel("pas (millions)"); ax.grid(alpha=.3)
+    fig.tight_layout(); fig.savefig(sortie, dpi=120); plt.close(fig)
+
+
 def fig_comparaison(sortie):
     E = lire(os.path.join(RES, "evaluation.csv"))
     methodes = [m for m in COULEURS if m in set(E["methode"])]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.5))
     for i, m in enumerate(methodes):
         g = E["graines"][E["methode"] == m]
-        a1.bar(i, g.mean(), color=COULEURS[m], yerr=g.std() / np.sqrt(len(g)), capsize=4)
-        a1.text(i, g.mean() + 0.4, f"{g.mean():.1f}", ha="center")
+        err = g.std() / np.sqrt(len(g))
+        a1.bar(i, g.mean(), color=COULEURS[m], yerr=err, capsize=4)
+        a1.text(i, g.mean() + err + 0.3, f"{g.mean():.1f}", ha="center")
         causes = E["cause"][E["methode"] == m]
         bas = 0
         for cause, col in (("temps", "#3a9d5d"), ("prédation", "#d0402f"), ("faim", "#d9a400")):
@@ -181,6 +195,8 @@ if __name__ == "__main__":
     fig_apprentissage(A("eco3_apprentissage.png"))
     if os.path.exists(os.path.join(RES, "dqn_pertes.csv")):
         fig_dqn_perte(A("eco3_dqn_perte.png"))
+    if os.path.exists(os.path.join(RES, "ppo_pertes.csv")):
+        fig_ppo_mesures(A("eco3_ppo_mesures.png"))
     fig_comparaison(A("eco3_comparaison.png"))
     fig_trajectoires({nom: a[1] for nom, a in agents.items()}, A("eco3_trajectoires.png"))
     fig_reflexes({nom: a[2] for nom, a in agents.items()}, A("eco3_reflexes.png"),

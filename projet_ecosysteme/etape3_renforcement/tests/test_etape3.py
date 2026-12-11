@@ -127,3 +127,63 @@ def test_dqn_entraine_bat_la_neuroevolution():
     dqn = resume(evaluer(politique_dqn(q)))
     neuro = resume(evaluer(politique_neuroevolution()))
     assert dqn["graines"] > neuro["graines"]
+
+
+# ====================================================================== PPO
+from ppo import avantages_gae, perte_ppo  # noqa: E402
+from ppo import entrainer as entrainer_ppo  # noqa: E402
+
+
+def test_gae_cas_simples():
+    # λ = 1 : l'avantage est le retour actualisé moins la valeur (Monte-Carlo)
+    r = np.array([[1.0], [0.0], [2.0]]); v = np.zeros((3, 1)); fin = np.zeros((3, 1))
+    A, ret = avantages_gae(r, v, np.array([0.0]), fin, gamma=0.5, lam=1.0)
+    assert A[:, 0] == pytest.approx([1 + 0.5 * 0 + 0.25 * 2, 0 + 0.5 * 2, 2])
+    # λ = 0 : l'avantage est l'erreur de différence temporelle δ = r + γ V(s') - V(s)
+    v = np.array([[1.0], [2.0], [3.0]])
+    A, ret = avantages_gae(r, v, np.array([4.0]), fin, gamma=0.5, lam=0.0)
+    assert A[:, 0] == pytest.approx([1 + 1 - 1, 0 + 1.5 - 2, 2 + 2 - 3])
+    assert ret == pytest.approx(A + v)
+    # une fin d'épisode coupe le bootstrap
+    fin = np.array([[1.0], [0.0], [0.0]])
+    A, _ = avantages_gae(r, np.zeros((3, 1)), np.array([0.0]), fin, gamma=0.5, lam=1.0)
+    assert A[0, 0] == pytest.approx(1.0)
+
+
+def test_perte_ppo_clip_coupe_le_gradient():
+    """Si la politique a déjà beaucoup changé dans le bon sens (ratio > 1 + ε quand A > 0,
+    ratio < 1 - ε quand A < 0), le terme clippé ne pousse plus : le gradient de l'acteur est nul."""
+    torch.manual_seed(0)
+    ac = ActeurCritique()
+    obs = torch.rand(8, C.N_ENTREES)
+    actions = torch.zeros(8, dtype=torch.long)
+    with torch.no_grad():
+        logp = ac.distribution(obs).log_prob(actions)
+    A = torch.linspace(1, 2, 8)          # une fois normalisés : 4 avantages négatifs puis 4 positifs
+    h = dict(C.PPO, coef_valeur=0.0, coef_entropie=0.0)
+    _, m = perte_ppo(ac, obs, actions, logp, A, torch.zeros(8), h)
+    assert m["fraction_clip"] == 0                                  # ratio = 1 au départ
+    ac.zero_grad()
+    decalage = torch.tensor([1.0] * 4 + [-1.0] * 4)                 # ratio = 1/e ≈ 0,37 puis e ≈ 2,7
+    perte, m = perte_ppo(ac, obs, actions, logp + decalage, A, torch.zeros(8), h)
+    perte.backward()
+    assert m["fraction_clip"] == 1
+    assert all(p.grad is None or torch.all(p.grad == 0) for p in ac.acteur.parameters())
+
+
+def test_entrainement_ppo_reproductible():
+    h = dict(n_mondes=4, pas_collecte=32, taille_minilot=64, epoques=2)
+    a1, ep1, m1 = entrainer_ppo(1024, h=h, verbeux=False)
+    a2, ep2, m2 = entrainer_ppo(1024, h=h, verbeux=False)
+    for p1, p2 in zip(a1.parameters(), a2.parameters()):
+        assert torch.equal(p1, p2)
+    assert len(m1) == 1024 // (4 * 32)
+
+
+@pytest.mark.skipif(not os.path.exists(os.path.join(ETAPE, "resultats", "ppo.pt")), reason="modèle non entraîné")
+def test_ppo_entraine_bat_dqn():
+    from dqn import politique_dqn
+    from ppo import politique_ppo
+    ac = ActeurCritique(); ac.load_state_dict(torch.load(os.path.join(ETAPE, "resultats", "ppo.pt")))
+    q = ReseauQ(); q.load_state_dict(torch.load(os.path.join(ETAPE, "resultats", "dqn.pt")))
+    assert resume(evaluer(politique_ppo(ac)))["graines"] > resume(evaluer(politique_dqn(q)))["graines"]

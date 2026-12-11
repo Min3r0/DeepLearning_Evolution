@@ -10,6 +10,10 @@ versions selon [SemVer](https://semver.org/lang/fr/).
   (monde de l'étape 2, prédateurs évolués figés), agent **DQN** (Double DQN, PyTorch), évaluation comparée
   (hasard, neuroévolution, DQN), figures, visualiseur et 12 tests.
 - Dépendance `torch` (CI : version CPU).
+- Projet Écosystème, étape 3, seconde partie : agent **PPO** (acteur-critique, GAE, perte clippée), comparaison des
+  cinq politiques, 4 tests de plus (16), note d'étape `docs/etape3-renforcement.md`.
+- Fiches de cours : apprentissage par renforcement, fonction de perte, rétropropagation, descente de gradient,
+  optimiseur (`torch.optim`), avec leurs figures.
 
 ## [0.2.0] - 2026-12-11
 
