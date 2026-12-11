@@ -13,9 +13,9 @@ liens: "[Deep Learning - MOC](deep-learning-moc.md)"
 
 > [!NOTE]
 > **En une phrase**
-> Un **perceptron multicouche** (MLP, *Multi-Layer Perceptron*) empile plusieurs couches de neurones : une **couche d'entrée**, une ou plusieurs **couches cachées** et une **couche de sortie**. Chaque couche utilise une **activation non linéaire**, ce qui permet de tracer des **frontières de décision courbes**. Le réseau s'entraîne par ***Rétropropagation* + *Descente de gradient***.
+> Un **perceptron multicouche** (MLP, *Multi-Layer Perceptron*) empile plusieurs couches de neurones : une **couche d'entrée**, une ou plusieurs **couches cachées** et une **couche de sortie**. Chaque couche utilise une **activation non linéaire**, ce qui permet de tracer des **frontières de décision courbes**. Le réseau s'entraîne par **[Rétropropagation](retropropagation.md) + [Descente de gradient](descente-gradient.md)**.
 
-**Navigation :** [Deep Learning - MOC](deep-learning-moc.md) · Précédent : [Perceptron](perceptron.md) · Suivant : *Rétropropagation* / [Fonction d'activation](fonction-activation.md)
+**Navigation :** [Deep Learning - MOC](deep-learning-moc.md) · Précédent : [Perceptron](perceptron.md) · Suivant : [Rétropropagation](retropropagation.md) / [Fonction d'activation](fonction-activation.md)
 
 ---
 
@@ -27,7 +27,7 @@ Le [Perceptron](perceptron.md) simple ne sait tracer qu'**une seule droite** (un
 |---|---|
 | Frontière uniquement linéaire | Les couches cachées combinent plusieurs frontières → formes courbes |
 | Activation Heaviside non dérivable | Activations **dérivables** (sigmoïde, tanh, ReLU) |
-| Règle d'apprentissage limitée à 1 couche | *Rétropropagation* : on calcule le gradient de **chaque** poids, même en profondeur |
+| Règle d'apprentissage limitée à 1 couche | [Rétropropagation](retropropagation.md) : on calcule le gradient de **chaque** poids, même en profondeur |
 | Ne résout pas le XOR | ✅ Résout le XOR dès **2 neurones cachés** |
 
 | Date | Étape |
@@ -119,7 +119,7 @@ $$
 - **tanh** : sortie entre −1 et 1, centrée sur 0, dérivée maximale 1. Elle reste saturée aux extrémités.
 - **ReLU** : $\max(0, z)$. Dérivée = 1 pour $z > 0$, donc le gradient ne s'atténue pas. C'est le **choix par défaut pour les couches cachées** aujourd'hui, et elle est très rapide à calculer. Revers : les « neurones morts » (bloqués à $z < 0$).
 
-| Tâche | Activation de **sortie** | *Fonction de perte* associée |
+| Tâche | Activation de **sortie** | [Fonction de perte](fonction-perte.md) associée |
 |---|---|---|
 | Régression | Identité $\hat{y} = z$ | Erreur quadratique moyenne (MSE) |
 | Classification binaire | Sigmoïde | Entropie croisée binaire |
@@ -173,7 +173,7 @@ $$
 \boxed{\;W^{(l)} \leftarrow W^{(l)} - \eta\,\frac{\partial \mathcal{L}}{\partial W^{(l)}} \qquad\qquad \mathbf{b}^{(l)} \leftarrow \mathbf{b}^{(l)} - \eta\,\frac{\partial \mathcal{L}}{\partial \mathbf{b}^{(l)}}\;}
 $$
 
-$\eta$ est le *Taux d'apprentissage*. On se déplace **dans le sens opposé au gradient**, c'est-à-dire là où la perte descend. Voir *Descente de gradient*.
+$\eta$ est le *Taux d'apprentissage*. On se déplace **dans le sens opposé au gradient**, c'est-à-dire là où la perte descend. Voir [Descente de gradient](descente-gradient.md).
 
 > [!NOTE]
 > **Lien avec le perceptron**
@@ -448,8 +448,8 @@ for _ in range(1000):
 
 ## 🔗 Notions liées
 - [Perceptron](perceptron.md) (prérequis)
-- [Fonction d'activation](fonction-activation.md) · *Fonction de perte*
-- *Rétropropagation* · *Descente de gradient* · *Taux d'apprentissage*
+- [Fonction d'activation](fonction-activation.md) · [Fonction de perte](fonction-perte.md)
+- [Rétropropagation](retropropagation.md) · [Descente de gradient](descente-gradient.md) · *Taux d'apprentissage*
 - *Surapprentissage*
 - *CNN* · *RNN*
 - [Deep Learning - MOC](deep-learning-moc.md) · *Historique du projet Deep Learning*

@@ -31,7 +31,7 @@ liens: "[Deep Learning - MOC](deep-learning-moc.md)"
 | 1949 | Donald Hebb : « les neurones qui s'activent ensemble se renforcent » → idée d'apprentissage par ajustement des connexions. |
 | **1958** | **Frank Rosenblatt** invente le **Perceptron** : premier neurone qui **apprend ses poids** automatiquement. |
 | 1969 | Minsky & Papert (*Perceptrons*) montrent qu'il ne peut pas résoudre le **XOR** → premier « hiver de l'IA ». |
-| 1986 | Rumelhart, Hinton & Williams popularisent la *Rétropropagation* → les [perceptrons multicouches](perceptron-multicouche-mlp.md) lèvent la limite. |
+| 1986 | Rumelhart, Hinton & Williams popularisent la [Rétropropagation](retropropagation.md) → les [perceptrons multicouches](perceptron-multicouche-mlp.md) lèvent la limite. |
 
 > [!NOTE]
 > **Inspiration biologique**
@@ -100,7 +100,7 @@ $$
 
 ![perceptron_heaviside](assets/perceptron_heaviside.png)
 
-**Lecture du graphe :** tant que $z$ est négatif, la sortie reste à 0 ; dès que $z$ atteint 0, elle **saute** à 1. Il n'y a pas de valeur intermédiaire → la fonction **n'est pas dérivable** en 0 (et sa dérivée vaut 0 ailleurs). C'est pour cela qu'on ne peut pas entraîner le perceptron par *Descente de gradient* classique, et qu'on utilise sa règle d'apprentissage propre.
+**Lecture du graphe :** tant que $z$ est négatif, la sortie reste à 0 ; dès que $z$ atteint 0, elle **saute** à 1. Il n'y a pas de valeur intermédiaire → la fonction **n'est pas dérivable** en 0 (et sa dérivée vaut 0 ailleurs). C'est pour cela qu'on ne peut pas entraîner le perceptron par [Descente de gradient](descente-gradient.md) classique, et qu'on utilise sa règle d'apprentissage propre.
 
 > [!NOTE]
 > **Variante**
@@ -332,7 +332,7 @@ Sur le graphique de droite ci-dessus, les classes sont **en diagonale** : **aucu
 > Il faudrait : $b < 0$ (pour (0,0)), $w_2 + b \ge 0$, $w_1 + b \ge 0$ et $w_1 + w_2 + b < 0$.
 > En additionnant les 2ᵉ et 3ᵉ : $w_1 + w_2 + 2b \ge 0$, donc $w_1 + w_2 + b \ge -b > 0$ → contradiction avec la 4ᵉ. ∎
 
-**Solution :** empiler plusieurs couches de neurones avec des activations non linéaires → [Perceptron multicouche (MLP)](perceptron-multicouche-mlp.md), entraîné par *Rétropropagation*.
+**Solution :** empiler plusieurs couches de neurones avec des activations non linéaires → [Perceptron multicouche (MLP)](perceptron-multicouche-mlp.md), entraîné par [Rétropropagation](retropropagation.md).
 
 ---
 
@@ -367,7 +367,7 @@ Sur le graphique de droite ci-dessus, les classes sont **en diagonale** : **aucu
 - *Neurone formel de McCulloch-Pitts*
 - [Fonction d'activation](fonction-activation.md)
 - *Biais* · *Taux d'apprentissage*
-- *Descente de gradient* · *Rétropropagation*
+- [Descente de gradient](descente-gradient.md) · [Rétropropagation](retropropagation.md)
 - [Perceptron multicouche (MLP)](perceptron-multicouche-mlp.md)
 - *Adaline* · *Régression logistique* · *SVM*
 - *Historique du projet Deep Learning*

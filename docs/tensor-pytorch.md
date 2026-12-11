@@ -4,7 +4,7 @@ aliases: [Tenseur, torch.Tensor, Tenseur PyTorch]
 tags: [concept, pytorch, deep-learning, outil]
 type: concept
 créé: 2026-10-08
-liens: ["[Deep Learning - MOC](deep-learning-moc.md)", "[Perceptron multicouche (MLP)](perceptron-multicouche-mlp.md)", "*Rétropropagation*"]
+liens: ["[Deep Learning - MOC](deep-learning-moc.md)", "[Perceptron multicouche (MLP)](perceptron-multicouche-mlp.md)", "[Rétropropagation](retropropagation.md)"]
 ---
 
 # 🧊 Tensor (PyTorch)
@@ -114,7 +114,7 @@ x[1:]       # 2 dernières lignes
 
 ### 4.1 Super-pouvoir n°1 : autograd (calcul automatique des gradients)
 
-Si `requires_grad=True`, PyTorch **enregistre chaque opération** dans un *graphe de calcul*. Un appel à `.backward()` parcourt ce graphe à l'envers et applique la règle de la chaîne : c'est la *Rétropropagation* faite automatiquement.
+Si `requires_grad=True`, PyTorch **enregistre chaque opération** dans un *graphe de calcul*. Un appel à `.backward()` parcourt ce graphe à l'envers et applique la règle de la chaîne : c'est la [Rétropropagation](retropropagation.md) faite automatiquement.
 
 ```mermaid
 flowchart LR
@@ -136,7 +136,7 @@ $$\frac{\partial y}{\partial x_i} = \underbrace{\tfrac{1}{3}}_{\text{mean}}\cdot
 
 > [!IMPORTANT]
 > **Pourquoi c'est central**
-> Entraîner un réseau = ajuster les poids dans le sens opposé au gradient de la perte (*Descente de gradient*). Sans autograd, il faudrait dériver à la main chaque couche comme dans la fiche [Perceptron multicouche (MLP)](perceptron-multicouche-mlp.md). Avec les tenseurs, `loss.backward()` remplit `.grad` de **tous** les poids.
+> Entraîner un réseau = ajuster les poids dans le sens opposé au gradient de la perte ([Descente de gradient](descente-gradient.md)). Sans autograd, il faudrait dériver à la main chaque couche comme dans la fiche [Perceptron multicouche (MLP)](perceptron-multicouche-mlp.md). Avec les tenseurs, `loss.backward()` remplit `.grad` de **tous** les poids.
 
 ### 4.2 Super-pouvoir n°2 : le GPU
 ```python
@@ -166,5 +166,5 @@ Un GPU fait des milliers de multiplications en parallèle → un produit 5000×5
 - `.view()` exige une mémoire contiguë ; après un `permute`, utiliser `.reshape()` ou `.contiguous().view()`.
 
 ## Liens
-- Utilisé par : [Perceptron multicouche (MLP)](perceptron-multicouche-mlp.md), *Rétropropagation*, *Descente de gradient*
+- Utilisé par : [Perceptron multicouche (MLP)](perceptron-multicouche-mlp.md), [Rétropropagation](retropropagation.md), [Descente de gradient](descente-gradient.md)
 - Doc officielle : https://pytorch.org/docs/stable/tensors.html

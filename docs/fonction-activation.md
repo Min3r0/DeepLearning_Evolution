@@ -13,9 +13,9 @@ liens: "[Deep Learning - MOC](deep-learning-moc.md)"
 
 > [!NOTE]
 > **En une phrase**
-> Une **fonction d'activation** $\varphi$ est la fonction qu'un neurone applique à sa somme pondérée $z = \mathbf{w}\cdot\mathbf{x} + b$ pour produire sa sortie $a = \varphi(z)$. Elle apporte la **non-linéarité** sans laquelle un réseau, même très profond, ne serait qu'un **modèle linéaire**. Sa **dérivée** $\varphi'$ décide de la façon dont le gradient circule pendant la *Rétropropagation*.
+> Une **fonction d'activation** $\varphi$ est la fonction qu'un neurone applique à sa somme pondérée $z = \mathbf{w}\cdot\mathbf{x} + b$ pour produire sa sortie $a = \varphi(z)$. Elle apporte la **non-linéarité** sans laquelle un réseau, même très profond, ne serait qu'un **modèle linéaire**. Sa **dérivée** $\varphi'$ décide de la façon dont le gradient circule pendant la [Rétropropagation](retropropagation.md).
 
-**Navigation :** [Deep Learning - MOC](deep-learning-moc.md) · Prérequis : [Perceptron](perceptron.md), [Perceptron multicouche (MLP)](perceptron-multicouche-mlp.md) · Suite : *Rétropropagation*, *Fonction de perte*
+**Navigation :** [Deep Learning - MOC](deep-learning-moc.md) · Prérequis : [Perceptron](perceptron.md), [Perceptron multicouche (MLP)](perceptron-multicouche-mlp.md) · Suite : [Rétropropagation](retropropagation.md), [Fonction de perte](fonction-perte.md)
 
 ---
 
@@ -81,7 +81,7 @@ Avec plus de neurones ReLU, le polygone peut approcher n'importe quelle forme. C
 | Propriété | Pourquoi c'est utile | Exemples qui l'ont / ne l'ont pas |
 |---|---|---|
 | **Non linéaire** | Permet des frontières complexes | Toutes sauf l'identité |
-| **Dérivable** (presque partout) | Indispensable pour la *Descente de gradient* | ❌ Heaviside · ✅ les autres |
+| **Dérivable** (presque partout) | Indispensable pour la [Descente de gradient](descente-gradient.md) | ❌ Heaviside · ✅ les autres |
 | **Non saturante** | La dérivée ne tend pas vers 0 → pas de gradient évanescent | ✅ ReLU, GELU · ❌ sigmoïde, tanh |
 | **Centrée sur 0** | Sorties de moyenne ≈ 0 → mises à jour moins « en zigzag » | ✅ tanh, ELU · ❌ sigmoïde, ReLU |
 | **Peu coûteuse** | Calculée des milliards de fois | ✅ ReLU (un simple max) · ❌ GELU, SELU (exp, erf) |
@@ -231,7 +231,7 @@ $$
 
 ### 5.1 L'origine du problème
 
-Pendant la *Rétropropagation*, l'erreur d'une couche s'obtient en multipliant par la dérivée de l'activation :
+Pendant la [Rétropropagation](retropropagation.md), l'erreur d'une couche s'obtient en multipliant par la dérivée de l'activation :
 
 $$
 \boldsymbol{\delta}^{(l)} = \left(W^{(l+1)}\right)^{\!\top}\boldsymbol{\delta}^{(l+1)} \odot \varphi'\!\left(\mathbf{z}^{(l)}\right)
@@ -346,7 +346,7 @@ flowchart TD
 > [!NOTE]
 > **Règle simple**
 > - **Couches cachées** : commencer par **ReLU**. Passer à **GELU/Swish** pour les architectures modernes, ou à **Leaky ReLU** en cas de neurones morts.
-> - **Sortie** : elle dépend de la **tâche** et de la *Fonction de perte* (identité ↔ MSE, sigmoïde ↔ BCE, softmax ↔ entropie croisée).
+> - **Sortie** : elle dépend de la **tâche** et de la [Fonction de perte](fonction-perte.md) (identité ↔ MSE, sigmoïde ↔ BCE, softmax ↔ entropie croisée).
 > - **Éviter** sigmoïde et tanh dans les couches cachées des réseaux profonds.
 
 ---
@@ -430,7 +430,7 @@ print("softmax    ", softmax(np.array([2.0, 1.0, 0.1])).round(4))
 | Année | Fonction | Apport |
 |---|---|---|
 | 1943 / 1958 | Heaviside | Neurone formel, [Perceptron](perceptron.md) |
-| 1986 | Sigmoïde, tanh | Dérivables, d'où la *Rétropropagation* et le [MLP](perceptron-multicouche-mlp.md) |
+| 1986 | Sigmoïde, tanh | Dérivables, d'où la [Rétropropagation](retropropagation.md) et le [MLP](perceptron-multicouche-mlp.md) |
 | 2010–2012 | **ReLU** | Réseaux profonds entraînables (AlexNet) |
 | 2013–2015 | Leaky ReLU, PReLU, ELU | Corrigent les neurones morts |
 | 2016–2017 | GELU, SELU, Swish | Lissage, auto-normalisation |
@@ -440,7 +440,7 @@ print("softmax    ", softmax(np.array([2.0, 1.0, 0.1])).round(4))
 
 ## 🔗 Notions liées
 - [Perceptron](perceptron.md) · [Perceptron multicouche (MLP)](perceptron-multicouche-mlp.md)
-- *Rétropropagation* · *Descente de gradient* · *Taux d'apprentissage*
-- *Fonction de perte* · *Régression logistique*
+- [Rétropropagation](retropropagation.md) · [Descente de gradient](descente-gradient.md) · *Taux d'apprentissage*
+- [Fonction de perte](fonction-perte.md) · *Régression logistique*
 - *RNN* · *LSTM* · *Transformer* · *CNN*
 - [Deep Learning - MOC](deep-learning-moc.md) · *Historique du projet Deep Learning*

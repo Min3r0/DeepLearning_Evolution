@@ -91,6 +91,11 @@ def charger_politiques():
         from reseaux import ActeurCritique
         ac = ActeurCritique(); ac.load_state_dict(torch.load(os.path.join(ICI, "resultats", "ppo.pt")))
         pols["PPO"] = lambda: evaluer(politique_ppo(ac))
+
+        def ppo_tirage():
+            torch.manual_seed(C.EVAL_GRAINE)          # le tirage des actions est reproductible
+            return evaluer(politique_ppo(ac, stochastique=True))
+        pols["PPO (tirage)"] = ppo_tirage
     return pols
 
 

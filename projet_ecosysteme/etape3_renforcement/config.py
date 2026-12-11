@@ -97,3 +97,18 @@ DQN = dict(
 EVAL_EPISODES = 50              # épisodes de test, toujours les mêmes graines
 EVAL_GRAINE = 1000              # graine du premier épisode de test
 
+# ---------------------------------------------------------------- PPO
+PPO = dict(
+    n_mondes=16,                # mondes simulés en parallèle
+    pas_total=2_000_000,        # pas de temps cumulés sur tous les mondes
+    pas_collecte=128,           # pas par monde avant chaque mise à jour (16 x 128 = 2 048 transitions)
+    gamma=0.99,                 # facteur d'actualisation
+    lam=0.95,                   # λ de l'estimation d'avantage généralisée (GAE)
+    epoques=4,                  # passages sur chaque collecte
+    taille_minilot=512,
+    clip=0.2,                   # le ratio π_nouveau / π_ancien est maintenu dans [0,8 ; 1,2]
+    coef_valeur=0.5,            # poids de la perte du critique
+    coef_entropie=0.01,         # bonus d'entropie : garde un peu d'exploration
+    lr=3e-4,
+    norme_grad=0.5,
+)

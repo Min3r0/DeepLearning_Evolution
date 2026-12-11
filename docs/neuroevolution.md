@@ -10,7 +10,7 @@ créé: 2026-10-27
 
 > [!NOTE]
 > **Définition**
-> La **neuroévolution** entraîne des réseaux de neurones avec des **algorithmes évolutionnaires** plutôt qu'avec la *Descente de gradient*. On fait évoluer une **population** de réseaux : on évalue chacun avec un score (la *fitness*), on garde les meilleurs et on crée des « enfants » par **croisement** et **mutation** de leurs poids, parfois aussi de leur architecture.
+> La **neuroévolution** entraîne des réseaux de neurones avec des **algorithmes évolutionnaires** plutôt qu'avec la [Descente de gradient](descente-gradient.md). On fait évoluer une **population** de réseaux : on évalue chacun avec un score (la *fitness*), on garde les meilleurs et on crée des « enfants » par **croisement** et **mutation** de leurs poids, parfois aussi de leur architecture.
 
 Mise en pratique : [Écosystème - Étape 1 - Neuroévolution](etape1-neuroevolution.md) · Index : [Deep Learning - MOC](deep-learning-moc.md)
 
@@ -64,7 +64,7 @@ $$
 
 ## 4. Neuroévolution vs rétropropagation
 
-| Critère | Neuroévolution | *Rétropropagation* |
+| Critère | Neuroévolution | [Rétropropagation](retropropagation.md) |
 |---------|----------------|----------------------|
 | Fonction dérivable nécessaire | ❌ | ✅ |
 | Besoin d'étiquettes | ❌ : un simple score suffit | ✅ en supervisé |
@@ -87,5 +87,5 @@ Dans [Écosystème - Étape 1 - Neuroévolution](etape1-neuroevolution.md) :
 ## 6. Liens
 - [Perceptron multicouche (MLP)](perceptron-multicouche-mlp.md) : le réseau dont on fait évoluer les poids
 - [Fonction d'activation](fonction-activation.md) : `tanh` et sigmoïde dans les cerveaux des créatures
-- *Descente de gradient* · *Rétropropagation* : l'alternative à base de gradient
+- [Descente de gradient](descente-gradient.md) · [Rétropropagation](retropropagation.md) : l'alternative à base de gradient
 - [Projet Écosystème - MOC](projet-ecosysteme-moc.md)
