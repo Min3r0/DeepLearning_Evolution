@@ -15,7 +15,7 @@ statut: terminé
 > Plus de population ni d'évolution : **une seule proie apprend** pendant des milliers d'épisodes, guidée par des **récompenses** (+1 par graine, −5 si elle meurt). Son réseau est corrigé par **[Descente de gradient](descente-gradient.md)** : une [Fonction de perte](fonction-perte.md) mesure l'erreur, la [Rétropropagation](retropropagation.md) de PyTorch calcule les gradients et un [optimiseur](optimiseur-torch-optim.md) (Adam) met à jour les poids. Face aux prédateurs **évolués à l'étape 2**, sur les mêmes 50 épisodes de test, **DQN** mange **11,4 graines** par épisode et **PPO 14,6**, contre **8,1** pour les proies évoluées de l'étape 2 et 1,2 au hasard.
 
 **Projet :** [Projet Écosystème - MOC](projet-ecosysteme-moc.md) · **Étape précédente :** [Écosystème - Étape 2 - Proies et prédateurs](etape2-proies-predateurs.md) · **Concepts :** [Apprentissage par renforcement](apprentissage-renforcement.md), [Fonction de perte](fonction-perte.md), [Rétropropagation](retropropagation.md), [Descente de gradient](descente-gradient.md), [Optimiseur (torch.optim)](optimiseur-torch-optim.md), [Tensor (PyTorch)](tensor-pytorch.md)
-**Code :** [`projet_ecosysteme/etape3_renforcement/`](../projet_ecosysteme/etape3_renforcement) (PR #10 DQN, PR #11 PPO)
+**Code :** [`projet_ecosysteme/etape3_renforcement/`](../projet_ecosysteme/etape3_renforcement) (PR #10 DQN, PR #12 PPO)
 
 ![eco3_visualiseur_ppo](assets/eco3_visualiseur_ppo.png)
 *Le visualiseur avec l'agent PPO : la proie (jaune) et ses 9 rayons (vert = graine, rouge = prédateur, gris = obstacle), les deux prédateurs évolués (rouge). À droite, la probabilité π(a | s) de chacune des 6 actions.*
