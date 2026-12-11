@@ -36,6 +36,7 @@ pre-commit install          # lint automatique à chaque commit
    ruff check .
    pytest projet_ecosysteme/etape1_neuroevolution
    pytest projet_ecosysteme/etape2_predateurs
+pytest projet_ecosysteme/etape3_renforcement
    ```
 
    Chaque étape a ses propres modules `config.py`, `monde.py`… : on lance donc pytest **une étape à la fois**.

@@ -19,7 +19,7 @@ l'apprentissage se produire à l'écran.
 |---|-------|-------------------|---------|--------|
 | 1 | [Neuroévolution](projet_ecosysteme/etape1_neuroevolution) | MLP 15→12→2, poids évolués par algorithme génétique | MLP, fonctions d'activation, neuroévolution | ✅ |
 | 2 | [Proies et prédateurs](projet_ecosysteme/etape2_predateurs) | deux espèces, reproduction continue (copies mutées) | Lotka-Volterra, co-évolution | ✅ |
-| 3 | Apprentissage par renforcement | DQN puis PPO, en PyTorch | perte, rétropropagation, descente de gradient | ⏳ |
+| 3 | [Apprentissage par renforcement](projet_ecosysteme/etape3_renforcement) | DQN puis PPO, en PyTorch | perte, rétropropagation, descente de gradient | 🚧 DQN |
 | 4 | Vision par pixels | CNN sur une image locale du monde | CNN | ⏳ |
 | 5 | Mémoire & saisons | GRU / LSTM | RNN, LSTM | ⏳ |
 | 6 | Neural Cellular Automata | organisme qui pousse et se régénère | CNN, rétropropagation | ⏳ |
@@ -32,6 +32,10 @@ l'apprentissage se produire à l'écran.
 - **Étape 2** — sur 60 000 pas, la fuite des proies et la poursuite des prédateurs émergent sans aucune
   fonction de fitness ; les populations oscillent comme dans le modèle de Lotka-Volterra, et des duels
   entre époques montrent une vraie course aux armements (prédateurs de 10k → 60k : 32 → 87 % de proies mangées).
+
+- **Étape 3** — une seule proie apprend par **renforcement** (récompense +1 par graine, −5 si elle meurt),
+  face aux prédateurs évolués de l'étape 2. Après 1 M de pas (≈ 5 min CPU), **DQN** mange **11,4 graines**
+  par épisode de test, contre 8,1 pour les proies évoluées de l'étape 2 et 1,2 au hasard.
 
 Le détail (règles, code, chiffres, figures) est dans la [documentation](docs/README.md).
 
@@ -52,6 +56,10 @@ python main.py --charger resultats/population_finale.npz  # population déjà en
 # Étape 2 : l'écosystème proies / prédateurs
 cd ../etape2_predateurs
 python main.py --charger resultats/etat_final.npz
+
+# Étape 3 : la proie entraînée par renforcement (DQN)
+cd ../etape3_renforcement
+python main.py
 ```
 
 > [!NOTE]
@@ -64,7 +72,8 @@ python main.py --charger resultats/etat_final.npz
 DeepLearning_Evolution/
 ├── projet_ecosysteme/
 │   ├── etape1_neuroevolution/   code, résultats de référence (resultats/) et tests de l'étape 1
-│   └── etape2_predateurs/       code, résultats de référence (resultats/) et tests de l'étape 2
+│   ├── etape2_predateurs/       code, résultats de référence (resultats/) et tests de l'étape 2
+│   └── etape3_renforcement/     environnement de renforcement, agents PyTorch, résultats et tests de l'étape 3
 ├── docs/                        notes de cours et notes d'étapes (exportées du coffre Obsidian)
 │   └── assets/                  figures et GIF
 ├── .github/                     CI, Dependabot, modèles d'issues et de PR
@@ -84,6 +93,7 @@ pre-commit install
 ruff check .
 pytest projet_ecosysteme/etape1_neuroevolution
 pytest projet_ecosysteme/etape2_predateurs
+pytest projet_ecosysteme/etape3_renforcement
 ```
 
 Voir [CONTRIBUTING.md](CONTRIBUTING.md) pour le flux de travail (branches, Conventional Commits, PR).
@@ -91,7 +101,7 @@ Voir [CONTRIBUTING.md](CONTRIBUTING.md) pour le flux de travail (branches, Conve
 ## Stack
 
 Python · NumPy (réseaux de neurones vectorisés sur toute la population) · pygame-ce (visualiseur) ·
-Matplotlib + Pillow (figures et GIF). PyTorch arrivera à l'étape 3.
+Matplotlib + Pillow (figures et GIF) · PyTorch (réseaux entraînés par gradient, à partir de l'étape 3).
 
 ## Licence
 
