@@ -1,5 +1,5 @@
 # Dépendances d'exécution, communes à toutes les étapes du projet Écosystème
 numpy>=1.24
 pygame-ce>=2.5  # fork de pygame, même API (import pygame), avec des wheels pour les Python récents
-matplotlib>=3.7
+matplotlib>=3.10.9
 pillow>=10.0
