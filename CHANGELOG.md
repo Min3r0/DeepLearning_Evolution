@@ -14,6 +14,14 @@ versions selon [SemVer](https://semver.org/lang/fr/).
   cinq politiques, 4 tests de plus (16), note d'étape `docs/etape3-renforcement.md`.
 - Fiches de cours : apprentissage par renforcement, fonction de perte, rétropropagation, descente de gradient,
   optimiseur (`torch.optim`), avec leurs figures.
+- Projet Écosystème, étape 4 : vision par pixels — observation en image égocentrique 3 × 32 × 32 (`MondesVision`),
+  acteur-critique **convolutif** entraîné avec le PPO de l'étape 3, témoins (MLP sur pixels, capteurs sur 360°),
+  évaluation des 6 méthodes, 6 figures `eco4_*`, visualiseur et 16 tests. Note `docs/etape4-vision.md` et fiche
+  `docs/cnn.md`.
+
+### Modifié
+- Étape 3 : `ppo.entrainer` et `evaluation.evaluer` acceptent d'autres mondes et un autre réseau (paramètres
+  facultatifs, résultats inchangés), pour être réutilisés par l'étape 4.
 
 ## [0.2.0] - 2026-12-11
 

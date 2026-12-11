@@ -10,6 +10,7 @@ rédigées apparaissent en *italique*.
 - [Étape 1 — Neuroévolution](etape1-neuroevolution.md) — MLP + algorithme génétique, de 5,7 à 34 graines en 60 générations
 - [Étape 2 — Proies et prédateurs](etape2-proies-predateurs.md) — évolution continue sans fitness, fuite et poursuite émergentes
 - [Étape 3 — Apprentissage par renforcement](etape3-renforcement.md) — DQN puis PPO en PyTorch, comparés à la neuroévolution
+- [Étape 4 — Vision par pixels](etape4-vision.md) — PPO avec un réseau convolutif sur une image 32 × 32 : 27,0 graines contre 14,6
 
 ## Fiches de cours
 
@@ -26,5 +27,6 @@ rédigées apparaissent en *italique*.
 - [Rétropropagation](retropropagation.md)
 - [Descente de gradient](descente-gradient.md)
 - [Optimiseur (torch.optim)](optimiseur-torch-optim.md)
+- [CNN — réseau convolutif](cnn.md)
 
 Les figures sont dans [`assets/`](assets/).

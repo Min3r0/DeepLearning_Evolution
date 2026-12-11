@@ -37,7 +37,8 @@ modifié: 2026-12-11
 
 ## 5. Pratique & architectures avancées
 - *Surapprentissage* — *à rédiger*
-- *CNN* · *RNN* · *LSTM* · *Transformer* — *à rédiger*
+- [CNN](cnn.md) — ✅ (2026-12-11) — convolution, pas, champ récepteur, partage des poids, exemple calculé à la main
+- *RNN* · *LSTM* · *Transformer* — *à rédiger*
 
 ## 6. Outils & frameworks (PyTorch)
 - [Tensor (PyTorch)](tensor-pytorch.md) — ✅ fiche complète (2026-10-08) — support du TP *Introduction à PyTorch*, partie 1
@@ -49,6 +50,7 @@ modifié: 2026-12-11
   - [Écosystème - Étape 1 - Neuroévolution](etape1-neuroevolution.md) — ✅ (2026-10-27) MLP + algorithme génétique, de 5,7 à 34 graines en 60 générations
   - [Écosystème - Étape 2 - Proies et prédateurs](etape2-proies-predateurs.md) — ✅ (2026-10-27) évolution continue sans fitness, fuite et poursuite émergentes, cycles de Lotka-Volterra
   - [Écosystème - Étape 3 - Apprentissage par renforcement](etape3-renforcement.md) — ✅ (2026-12-11) DQN puis PPO en PyTorch : 11,4 et 14,6 graines par épisode contre 8,1 pour la neuroévolution
+  - [Écosystème - Étape 4 - Vision par pixels](etape4-vision.md) — ✅ (2026-12-11) la proie voit une image 32 × 32 ; PPO + CNN : 27,0 graines (MLP sur pixels 24,5, capteurs 14,6)
 
 ```mermaid
 flowchart LR
@@ -76,5 +78,7 @@ flowchart LR
     OPT --> RL
     RL --> ECO3[Écosystème étape 3]
     ECO2 -->|prédateurs évolués| ECO3
+    CNN --> ECO4[Écosystème étape 4]
+    ECO3 -->|même PPO| ECO4
     NE -.->|comparaison| ECO3
 ```

@@ -1,0 +1,301 @@
+methode,episode,graines,duree,cause,retour
+hasard,0,0,447,faim,-5.0
+hasard,1,3,982,faim,-2.0
+hasard,2,1,617,faim,-4.0
+hasard,3,0,444,faim,-5.0
+hasard,4,0,443,faim,-5.0
+hasard,5,1,119,prédation,-4.0
+hasard,6,0,441,faim,-5.0
+hasard,7,0,215,prédation,-5.0
+hasard,8,2,802,faim,-3.0
+hasard,9,1,621,faim,-4.0
+hasard,10,0,440,faim,-5.0
+hasard,11,2,806,faim,-3.0
+hasard,12,1,628,faim,-4.0
+hasard,13,1,619,faim,-4.0
+hasard,14,0,438,faim,-5.0
+hasard,15,0,444,faim,-5.0
+hasard,16,0,445,faim,-5.0
+hasard,17,2,805,faim,-3.0
+hasard,18,4,539,prédation,-1.0
+hasard,19,1,627,faim,-4.0
+hasard,20,3,721,prédation,-2.0
+hasard,21,1,540,prédation,-4.0
+hasard,22,1,620,faim,-4.0
+hasard,23,3,990,faim,-2.0
+hasard,24,1,304,prédation,-4.0
+hasard,25,1,626,faim,-4.0
+hasard,26,4,1000,temps,4.0
+hasard,27,0,446,faim,-5.0
+hasard,28,1,440,prédation,-4.0
+hasard,29,0,450,faim,-5.0
+hasard,30,0,143,prédation,-5.0
+hasard,31,0,442,faim,-5.0
+hasard,32,1,339,prédation,-4.0
+hasard,33,1,621,faim,-4.0
+hasard,34,0,441,faim,-5.0
+hasard,35,0,442,faim,-5.0
+hasard,36,1,623,faim,-4.0
+hasard,37,2,790,faim,-3.0
+hasard,38,0,346,prédation,-5.0
+hasard,39,3,976,faim,-2.0
+hasard,40,1,623,faim,-4.0
+hasard,41,0,451,faim,-5.0
+hasard,42,0,241,prédation,-5.0
+hasard,43,0,441,faim,-5.0
+hasard,44,1,285,prédation,-4.0
+hasard,45,2,799,faim,-3.0
+hasard,46,2,800,faim,-3.0
+hasard,47,4,1000,temps,4.0
+hasard,48,3,446,prédation,-2.0
+hasard,49,3,813,prédation,-2.0
+neuroévolution,0,7,337,prédation,2.0
+neuroévolution,1,14,1000,temps,14.0
+neuroévolution,2,9,499,prédation,4.0
+neuroévolution,3,9,594,prédation,4.0
+neuroévolution,4,1,473,faim,-4.0
+neuroévolution,5,5,216,prédation,0.0
+neuroévolution,6,15,1000,temps,15.0
+neuroévolution,7,11,563,prédation,6.0
+neuroévolution,8,18,1000,temps,18.0
+neuroévolution,9,9,1000,temps,9.0
+neuroévolution,10,10,600,prédation,5.0
+neuroévolution,11,22,1000,temps,22.0
+neuroévolution,12,8,625,prédation,3.0
+neuroévolution,13,2,256,prédation,-3.0
+neuroévolution,14,15,912,prédation,10.0
+neuroévolution,15,9,1000,temps,9.0
+neuroévolution,16,9,556,prédation,4.0
+neuroévolution,17,7,906,prédation,2.0
+neuroévolution,18,5,880,faim,0.0
+neuroévolution,19,12,1000,temps,12.0
+neuroévolution,20,6,1000,temps,6.0
+neuroévolution,21,5,278,prédation,0.0
+neuroévolution,22,9,1000,temps,9.0
+neuroévolution,23,11,618,prédation,6.0
+neuroévolution,24,7,1000,temps,7.0
+neuroévolution,25,5,1000,temps,5.0
+neuroévolution,26,2,544,prédation,-3.0
+neuroévolution,27,11,693,prédation,6.0
+neuroévolution,28,2,606,faim,-3.0
+neuroévolution,29,1,300,prédation,-4.0
+neuroévolution,30,8,1000,temps,8.0
+neuroévolution,31,6,1000,temps,6.0
+neuroévolution,32,18,1000,temps,18.0
+neuroévolution,33,8,841,prédation,3.0
+neuroévolution,34,12,1000,temps,12.0
+neuroévolution,35,12,1000,temps,12.0
+neuroévolution,36,13,1000,temps,13.0
+neuroévolution,37,11,1000,temps,11.0
+neuroévolution,38,8,709,prédation,3.0
+neuroévolution,39,12,504,prédation,7.0
+neuroévolution,40,13,1000,temps,13.0
+neuroévolution,41,1,471,faim,-4.0
+neuroévolution,42,1,144,prédation,-4.0
+neuroévolution,43,1,296,prédation,-4.0
+neuroévolution,44,1,63,prédation,-4.0
+neuroévolution,45,5,467,prédation,0.0
+neuroévolution,46,4,260,prédation,-1.0
+neuroévolution,47,0,336,faim,-5.0
+neuroévolution,48,12,1000,temps,12.0
+neuroévolution,49,3,270,prédation,-2.0
+PPO capteurs (étape 3),0,11,1000,temps,11.0
+PPO capteurs (étape 3),1,22,1000,temps,22.0
+PPO capteurs (étape 3),2,14,1000,temps,14.0
+PPO capteurs (étape 3),3,8,404,prédation,3.0
+PPO capteurs (étape 3),4,4,194,prédation,-1.0
+PPO capteurs (étape 3),5,6,111,prédation,1.0
+PPO capteurs (étape 3),6,7,511,prédation,2.0
+PPO capteurs (étape 3),7,23,1000,temps,23.0
+PPO capteurs (étape 3),8,18,1000,temps,18.0
+PPO capteurs (étape 3),9,16,1000,temps,16.0
+PPO capteurs (étape 3),10,10,479,prédation,5.0
+PPO capteurs (étape 3),11,20,1000,temps,20.0
+PPO capteurs (étape 3),12,12,1000,temps,12.0
+PPO capteurs (étape 3),13,11,412,prédation,6.0
+PPO capteurs (étape 3),14,11,1000,temps,11.0
+PPO capteurs (étape 3),15,18,1000,temps,18.0
+PPO capteurs (étape 3),16,27,1000,temps,27.0
+PPO capteurs (étape 3),17,16,1000,temps,16.0
+PPO capteurs (étape 3),18,17,1000,temps,17.0
+PPO capteurs (étape 3),19,11,1000,temps,11.0
+PPO capteurs (étape 3),20,17,617,prédation,12.0
+PPO capteurs (étape 3),21,24,1000,temps,24.0
+PPO capteurs (étape 3),22,20,1000,temps,20.0
+PPO capteurs (étape 3),23,15,1000,temps,15.0
+PPO capteurs (étape 3),24,10,945,prédation,5.0
+PPO capteurs (étape 3),25,6,160,prédation,1.0
+PPO capteurs (étape 3),26,8,440,prédation,3.0
+PPO capteurs (étape 3),27,7,233,prédation,2.0
+PPO capteurs (étape 3),28,9,470,prédation,4.0
+PPO capteurs (étape 3),29,14,811,prédation,9.0
+PPO capteurs (étape 3),30,22,1000,temps,22.0
+PPO capteurs (étape 3),31,19,1000,temps,19.0
+PPO capteurs (étape 3),32,20,1000,temps,20.0
+PPO capteurs (étape 3),33,5,185,prédation,0.0
+PPO capteurs (étape 3),34,22,1000,temps,22.0
+PPO capteurs (étape 3),35,19,1000,temps,19.0
+PPO capteurs (étape 3),36,9,454,prédation,4.0
+PPO capteurs (étape 3),37,22,1000,temps,22.0
+PPO capteurs (étape 3),38,7,382,prédation,2.0
+PPO capteurs (étape 3),39,19,958,prédation,14.0
+PPO capteurs (étape 3),40,9,1000,temps,9.0
+PPO capteurs (étape 3),41,22,1000,temps,22.0
+PPO capteurs (étape 3),42,21,1000,temps,21.0
+PPO capteurs (étape 3),43,7,505,prédation,2.0
+PPO capteurs (étape 3),44,2,141,prédation,-3.0
+PPO capteurs (étape 3),45,10,599,prédation,5.0
+PPO capteurs (étape 3),46,19,1000,temps,19.0
+PPO capteurs (étape 3),47,25,906,prédation,20.0
+PPO capteurs (étape 3),48,16,856,prédation,11.0
+PPO capteurs (étape 3),49,25,1000,temps,25.0
+PPO capteurs 360°,0,16,1000,temps,16.0
+PPO capteurs 360°,1,21,1000,temps,21.0
+PPO capteurs 360°,2,19,894,prédation,14.0
+PPO capteurs 360°,3,10,1000,temps,10.0
+PPO capteurs 360°,4,8,435,prédation,3.0
+PPO capteurs 360°,5,11,459,prédation,6.0
+PPO capteurs 360°,6,18,1000,temps,18.0
+PPO capteurs 360°,7,21,1000,temps,21.0
+PPO capteurs 360°,8,22,1000,temps,22.0
+PPO capteurs 360°,9,22,1000,temps,22.0
+PPO capteurs 360°,10,4,397,prédation,-1.0
+PPO capteurs 360°,11,14,1000,temps,14.0
+PPO capteurs 360°,12,17,1000,temps,17.0
+PPO capteurs 360°,13,26,1000,temps,26.0
+PPO capteurs 360°,14,14,1000,temps,14.0
+PPO capteurs 360°,15,19,1000,temps,19.0
+PPO capteurs 360°,16,13,646,prédation,8.0
+PPO capteurs 360°,17,14,727,prédation,9.0
+PPO capteurs 360°,18,19,1000,temps,19.0
+PPO capteurs 360°,19,21,1000,temps,21.0
+PPO capteurs 360°,20,24,1000,temps,24.0
+PPO capteurs 360°,21,5,345,prédation,0.0
+PPO capteurs 360°,22,14,545,prédation,9.0
+PPO capteurs 360°,23,22,1000,temps,22.0
+PPO capteurs 360°,24,16,1000,temps,16.0
+PPO capteurs 360°,25,7,382,prédation,2.0
+PPO capteurs 360°,26,17,1000,temps,17.0
+PPO capteurs 360°,27,13,1000,temps,13.0
+PPO capteurs 360°,28,19,1000,temps,19.0
+PPO capteurs 360°,29,2,244,prédation,-3.0
+PPO capteurs 360°,30,19,1000,temps,19.0
+PPO capteurs 360°,31,19,1000,temps,19.0
+PPO capteurs 360°,32,8,348,prédation,3.0
+PPO capteurs 360°,33,6,231,prédation,1.0
+PPO capteurs 360°,34,5,319,prédation,0.0
+PPO capteurs 360°,35,10,687,prédation,5.0
+PPO capteurs 360°,36,16,1000,temps,16.0
+PPO capteurs 360°,37,12,1000,temps,12.0
+PPO capteurs 360°,38,13,548,prédation,8.0
+PPO capteurs 360°,39,13,598,prédation,8.0
+PPO capteurs 360°,40,10,675,prédation,5.0
+PPO capteurs 360°,41,16,1000,temps,16.0
+PPO capteurs 360°,42,20,1000,temps,20.0
+PPO capteurs 360°,43,8,551,prédation,3.0
+PPO capteurs 360°,44,6,320,prédation,1.0
+PPO capteurs 360°,45,18,1000,temps,18.0
+PPO capteurs 360°,46,12,468,prédation,7.0
+PPO capteurs 360°,47,17,1000,temps,17.0
+PPO capteurs 360°,48,17,1000,temps,17.0
+PPO capteurs 360°,49,7,305,prédation,2.0
+PPO pixels (CNN),0,16,519,prédation,11.0
+PPO pixels (CNN),1,27,1000,temps,27.0
+PPO pixels (CNN),2,37,1000,temps,37.0
+PPO pixels (CNN),3,31,1000,temps,31.0
+PPO pixels (CNN),4,19,1000,temps,19.0
+PPO pixels (CNN),5,18,520,prédation,13.0
+PPO pixels (CNN),6,19,1000,temps,19.0
+PPO pixels (CNN),7,29,1000,temps,29.0
+PPO pixels (CNN),8,28,1000,temps,28.0
+PPO pixels (CNN),9,21,1000,temps,21.0
+PPO pixels (CNN),10,31,1000,temps,31.0
+PPO pixels (CNN),11,24,579,prédation,19.0
+PPO pixels (CNN),12,35,1000,temps,35.0
+PPO pixels (CNN),13,31,1000,temps,31.0
+PPO pixels (CNN),14,36,940,prédation,31.0
+PPO pixels (CNN),15,13,451,prédation,8.0
+PPO pixels (CNN),16,38,1000,temps,38.0
+PPO pixels (CNN),17,33,1000,temps,33.0
+PPO pixels (CNN),18,33,1000,temps,33.0
+PPO pixels (CNN),19,32,1000,temps,32.0
+PPO pixels (CNN),20,32,1000,temps,32.0
+PPO pixels (CNN),21,22,1000,temps,22.0
+PPO pixels (CNN),22,30,1000,temps,30.0
+PPO pixels (CNN),23,29,1000,temps,29.0
+PPO pixels (CNN),24,7,297,prédation,2.0
+PPO pixels (CNN),25,34,1000,temps,34.0
+PPO pixels (CNN),26,30,1000,temps,30.0
+PPO pixels (CNN),27,34,1000,temps,34.0
+PPO pixels (CNN),28,27,892,prédation,22.0
+PPO pixels (CNN),29,29,1000,temps,29.0
+PPO pixels (CNN),30,23,709,prédation,18.0
+PPO pixels (CNN),31,31,1000,temps,31.0
+PPO pixels (CNN),32,33,1000,temps,33.0
+PPO pixels (CNN),33,10,320,prédation,5.0
+PPO pixels (CNN),34,32,1000,temps,32.0
+PPO pixels (CNN),35,33,1000,temps,33.0
+PPO pixels (CNN),36,21,1000,temps,21.0
+PPO pixels (CNN),37,29,1000,temps,29.0
+PPO pixels (CNN),38,30,1000,temps,30.0
+PPO pixels (CNN),39,18,1000,temps,18.0
+PPO pixels (CNN),40,28,875,prédation,23.0
+PPO pixels (CNN),41,32,1000,temps,32.0
+PPO pixels (CNN),42,31,1000,temps,31.0
+PPO pixels (CNN),43,11,423,prédation,6.0
+PPO pixels (CNN),44,29,1000,temps,29.0
+PPO pixels (CNN),45,35,1000,temps,35.0
+PPO pixels (CNN),46,31,1000,temps,31.0
+PPO pixels (CNN),47,22,1000,temps,22.0
+PPO pixels (CNN),48,18,1000,temps,18.0
+PPO pixels (CNN),49,28,1000,temps,28.0
+PPO pixels (MLP),0,29,1000,temps,29.0
+PPO pixels (MLP),1,27,1000,temps,27.0
+PPO pixels (MLP),2,19,1000,temps,19.0
+PPO pixels (MLP),3,16,648,prédation,11.0
+PPO pixels (MLP),4,27,1000,temps,27.0
+PPO pixels (MLP),5,20,729,prédation,15.0
+PPO pixels (MLP),6,25,1000,temps,25.0
+PPO pixels (MLP),7,29,1000,temps,29.0
+PPO pixels (MLP),8,26,775,prédation,21.0
+PPO pixels (MLP),9,16,554,prédation,11.0
+PPO pixels (MLP),10,12,757,prédation,7.0
+PPO pixels (MLP),11,31,1000,temps,31.0
+PPO pixels (MLP),12,26,1000,temps,26.0
+PPO pixels (MLP),13,37,1000,temps,37.0
+PPO pixels (MLP),14,34,1000,temps,34.0
+PPO pixels (MLP),15,13,334,prédation,8.0
+PPO pixels (MLP),16,22,1000,temps,22.0
+PPO pixels (MLP),17,34,1000,temps,34.0
+PPO pixels (MLP),18,30,1000,temps,30.0
+PPO pixels (MLP),19,30,1000,temps,30.0
+PPO pixels (MLP),20,27,1000,temps,27.0
+PPO pixels (MLP),21,28,1000,temps,28.0
+PPO pixels (MLP),22,30,1000,temps,30.0
+PPO pixels (MLP),23,23,1000,temps,23.0
+PPO pixels (MLP),24,20,868,prédation,15.0
+PPO pixels (MLP),25,11,309,prédation,6.0
+PPO pixels (MLP),26,17,1000,temps,17.0
+PPO pixels (MLP),27,33,1000,temps,33.0
+PPO pixels (MLP),28,13,556,prédation,8.0
+PPO pixels (MLP),29,32,1000,temps,32.0
+PPO pixels (MLP),30,31,1000,temps,31.0
+PPO pixels (MLP),31,30,1000,temps,30.0
+PPO pixels (MLP),32,31,1000,temps,31.0
+PPO pixels (MLP),33,27,1000,temps,27.0
+PPO pixels (MLP),34,25,1000,temps,25.0
+PPO pixels (MLP),35,25,1000,temps,25.0
+PPO pixels (MLP),36,16,1000,temps,16.0
+PPO pixels (MLP),37,13,397,prédation,8.0
+PPO pixels (MLP),38,24,1000,temps,24.0
+PPO pixels (MLP),39,29,1000,temps,29.0
+PPO pixels (MLP),40,26,1000,temps,26.0
+PPO pixels (MLP),41,16,591,prédation,11.0
+PPO pixels (MLP),42,29,1000,temps,29.0
+PPO pixels (MLP),43,21,1000,temps,21.0
+PPO pixels (MLP),44,23,1000,temps,23.0
+PPO pixels (MLP),45,19,1000,temps,19.0
+PPO pixels (MLP),46,28,1000,temps,28.0
+PPO pixels (MLP),47,35,1000,temps,35.0
+PPO pixels (MLP),48,14,623,prédation,9.0
+PPO pixels (MLP),49,27,1000,temps,27.0
