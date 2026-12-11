@@ -11,6 +11,7 @@ rédigées apparaissent en *italique*.
 - [Étape 2 — Proies et prédateurs](etape2-proies-predateurs.md) — évolution continue sans fitness, fuite et poursuite émergentes
 - [Étape 3 — Apprentissage par renforcement](etape3-renforcement.md) — DQN puis PPO en PyTorch, comparés à la neuroévolution
 - [Étape 4 — Vision par pixels](etape4-vision.md) — PPO avec un réseau convolutif sur une image 32 × 32 : 27,0 graines contre 14,6
+- [Étape 5 — Mémoire et saisons](etape5-memoire.md) — saisons et nuits ; PPO récurrent (GRU, LSTM) : le LSTM se sert de sa mémoire, 10,3 graines contre 8,0
 
 ## Fiches de cours
 
@@ -28,5 +29,7 @@ rédigées apparaissent en *italique*.
 - [Descente de gradient](descente-gradient.md)
 - [Optimiseur (torch.optim)](optimiseur-torch-optim.md)
 - [CNN — réseau convolutif](cnn.md)
+- [RNN — réseau récurrent (et GRU)](rnn.md)
+- [LSTM](lstm.md)
 
 Les figures sont dans [`assets/`](assets/).

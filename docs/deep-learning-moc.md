@@ -38,7 +38,9 @@ modifié: 2026-12-11
 ## 5. Pratique & architectures avancées
 - *Surapprentissage* — *à rédiger*
 - [CNN](cnn.md) — ✅ (2026-12-11) — convolution, pas, champ récepteur, partage des poids, exemple calculé à la main
-- *RNN* · *LSTM* · *Transformer* — *à rédiger*
+- [RNN](rnn.md) — ✅ (2026-12-11) — état caché, BPTT tronquée, gradient qui disparaît, GRU, exemples vérifiés avec PyTorch
+- [LSTM](lstm.md) — ✅ (2026-12-11) — cellule mémoire, portes d'oubli, d'entrée et de sortie, LSTM ou GRU
+- *Transformer* — *à rédiger*
 
 ## 6. Outils & frameworks (PyTorch)
 - [Tensor (PyTorch)](tensor-pytorch.md) — ✅ fiche complète (2026-10-08) — support du TP *Introduction à PyTorch*, partie 1
@@ -51,6 +53,7 @@ modifié: 2026-12-11
   - [Écosystème - Étape 2 - Proies et prédateurs](etape2-proies-predateurs.md) — ✅ (2026-10-27) évolution continue sans fitness, fuite et poursuite émergentes, cycles de Lotka-Volterra
   - [Écosystème - Étape 3 - Apprentissage par renforcement](etape3-renforcement.md) — ✅ (2026-12-11) DQN puis PPO en PyTorch : 11,4 et 14,6 graines par épisode contre 8,1 pour la neuroévolution
   - [Écosystème - Étape 4 - Vision par pixels](etape4-vision.md) — ✅ (2026-12-11) la proie voit une image 32 × 32 ; PPO + CNN : 27,0 graines (MLP sur pixels 24,5, capteurs 14,6)
+  - [Écosystème - Étape 5 - Mémoire et saisons](etape5-memoire.md) — ✅ (2026-12-11) saisons et nuits ; PPO récurrent : LSTM 10,3 graines contre 8,0 sans mémoire, le GRU n'apprend pas à se servir de la sienne
 
 ```mermaid
 flowchart LR
@@ -62,6 +65,7 @@ flowchart LR
     BP --> MLP
     MLP --> CNN[CNN]
     MLP --> RNN[RNN]
+    RNN --> LSTM[LSTM]
     FA[Fonction d'activation] --> MLP
     FA --> BP
     T[Tensor PyTorch] -->|autograd| BP
@@ -81,4 +85,7 @@ flowchart LR
     CNN --> ECO4[Écosystème étape 4]
     ECO3 -->|même PPO| ECO4
     NE -.->|comparaison| ECO3
+    RNN --> ECO5[Écosystème étape 5]
+    LSTM --> ECO5
+    ECO3 -->|même PPO, par séquences| ECO5
 ```

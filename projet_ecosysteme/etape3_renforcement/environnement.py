@@ -90,7 +90,12 @@ def charger_cerveaux_etape2(chemin=None):
 
 # ====================================================================== les mondes
 class Mondes:
-    """B mondes indépendants, une proie apprenante par monde."""
+    """B mondes indépendants, une proie apprenante par monde.
+
+    Deux méthodes servent de « points d'extension » pour les étapes suivantes (étape 5 : saisons) :
+    placer_graines() choisit où poussent les graines d'un nouvel épisode, repousser() où repousse une graine mangée."""
+
+    N_GRAINES = C.NB_GRAINES
 
     def __init__(self, n_mondes=1, rng=None, predateurs=True, cerveaux_preds=None):
         self.B = n_mondes
@@ -103,7 +108,7 @@ class Mondes:
         q, p = C.PROIE, C.PREDATEUR
         self.offsets = np.linspace(-q["champ_vision"] / 2, q["champ_vision"] / 2, q["nb_rayons"])
         self.offsets_pred = np.linspace(-p["champ_vision"] / 2, p["champ_vision"] / 2, p["nb_rayons"])
-        B, S, P = self.B, C.NB_GRAINES, self.P
+        B, S, P = self.B, self.N_GRAINES, self.P
         # proie
         self.pos = np.zeros((B, 2))
         self.angle = np.zeros(B)
@@ -149,7 +154,7 @@ class Mondes:
             self.t[idx] = 0
             self.graines_mangees[idx] = 0
             self.retour[idx] = 0
-            self.graines[idx] = self.positions_libres(n * C.NB_GRAINES, C.RAYON_GRAINE).reshape(n, C.NB_GRAINES, 2)
+            self.graines[idx] = self.placer_graines(idx)
             if self.P:
                 loin = np.repeat(self.pos[idx], self.P, axis=0)
                 self.pos_pred[idx] = self.positions_libres(n * self.P, C.PREDATEUR["rayon"], loin, 300.0
@@ -157,6 +162,15 @@ class Mondes:
                 self.angle_pred[idx] = self.rng.uniform(0, 2 * np.pi, (n, self.P))
                 self.cerveau_pred[idx] = self.rng.integers(0, len(self.cerveaux_preds), (n, self.P))
         return self.observer()
+
+    def placer_graines(self, idx):
+        """Graines d'un nouvel épisode pour les mondes idx -> (n, N_GRAINES, 2) : n'importe où hors des rochers."""
+        n = len(idx)
+        return self.positions_libres(n * self.N_GRAINES, C.RAYON_GRAINE).reshape(n, self.N_GRAINES, 2)
+
+    def repousser(self, b, s):
+        """La graine s du monde b (tableaux d'indices) a été mangée : elle repousse n'importe où."""
+        self.graines[b, s] = self.positions_libres(len(b), C.RAYON_GRAINE)
 
     # -------------------------------------------------------------- perception
     def _obstacles(self, pos, D):
@@ -171,7 +185,7 @@ class Mondes:
         pos = self.pos[:, None, :]
         D = directions(self.angle, self.offsets)[:, None]                         # (B,1,R,2)
         d_obst = self._obstacles(pos, D)[:, 0]
-        d_gr = intersection_cercles(pos, D, self.graines, np.full(C.NB_GRAINES, C.RAYON_GRAINE))[:, 0]
+        d_gr = intersection_cercles(pos, D, self.graines, np.full(self.graines.shape[1], C.RAYON_GRAINE))[:, 0]
         d_gr = np.where(d_gr < d_obst, d_gr, np.inf)                              # les rochers cachent
         d_pr = intersection_cercles(pos, D, self.pos_pred, np.full(self.P, C.PREDATEUR["rayon"]))[:, 0]
         d_pr = np.where(d_pr < d_obst, d_pr, np.inf)
@@ -235,7 +249,7 @@ class Mondes:
             self.graines_mangees += n_mangees
             self.energie = np.minimum(self.energie + q["gain_repas"] * n_mangees, q["energie_max"])
             b, s = np.nonzero(mangees)
-            self.graines[b, s] = self.positions_libres(len(b), C.RAYON_GRAINE)   # la graine repousse ailleurs
+            self.repousser(b, s)                                                     # la graine repousse ailleurs
         # 5. fin d'épisode
         cause = np.zeros(self.B, dtype=int)
         if self.P:

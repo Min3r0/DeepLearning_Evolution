@@ -21,7 +21,7 @@ l'apprentissage se produire à l'écran.
 | 2 | [Proies et prédateurs](projet_ecosysteme/etape2_predateurs) | deux espèces, reproduction continue (copies mutées) | Lotka-Volterra, co-évolution | ✅ |
 | 3 | [Apprentissage par renforcement](projet_ecosysteme/etape3_renforcement) | DQN puis PPO, en PyTorch | perte, rétropropagation, descente de gradient | ✅ |
 | 4 | [Vision par pixels](projet_ecosysteme/etape4_vision) | PPO + réseau convolutif sur une image locale du monde | CNN, convolution, saillance | ✅ |
-| 5 | Mémoire & saisons | GRU / LSTM | RNN, LSTM | ⏳ |
+| 5 | [Mémoire et saisons](projet_ecosysteme/etape5_memoire) | PPO + réseau récurrent (GRU, LSTM) dans un monde à saisons et à nuits | RNN, LSTM, rétropropagation dans le temps | ✅ |
 | 6 | Neural Cellular Automata | organisme qui pousse et se régénère | CNN, rétropropagation | ⏳ |
 | 7 | World model | VAE + RNN, la créature « rêve » | autoencodeur | ⏳ |
 
@@ -67,6 +67,10 @@ python main.py --agent ppo
 # Étape 4 : la proie qui voit en pixels (CNN)
 cd ../etape4_vision
 python main.py
+
+# Étape 5 : la proie qui se souvient (LSTM) de l'oasis quand vient la nuit
+cd ../etape5_memoire
+python main.py
 ```
 
 > [!NOTE]
@@ -81,7 +85,8 @@ DeepLearning_Evolution/
 │   ├── etape1_neuroevolution/   code, résultats de référence (resultats/) et tests de l'étape 1
 │   ├── etape2_predateurs/       code, résultats de référence (resultats/) et tests de l'étape 2
 │   ├── etape3_renforcement/     environnement de renforcement, agents PyTorch, résultats et tests de l'étape 3
-│   └── etape4_vision/           vision par pixels : rendu de l'image, CNN, témoins, résultats et tests (réutilise l'étape 3)
+│   ├── etape4_vision/           vision par pixels : rendu de l'image, CNN, témoins, résultats et tests (réutilise l'étape 3)
+│   └── etape5_memoire/          mémoire : saisons et nuits, PPO récurrent (GRU, LSTM), témoins, résultats et tests (réutilise l'étape 3)
 ├── docs/                        notes de cours et notes d'étapes (exportées du coffre Obsidian)
 │   └── assets/                  figures et GIF
 ├── .github/                     CI, Dependabot, modèles d'issues et de PR
@@ -92,7 +97,7 @@ DeepLearning_Evolution/
 
 Chaque étape est **autonome** (ses propres `config.py`, `monde.py`, `cerveau.py`…) : on lance les scripts
 depuis le dossier de l'étape. Tous les paramètres réglables sont dans `config.py` (`config_vision.py` à l'étape 4,
-qui réutilise les modules de l'étape 3).
+`config_memoire.py` à l'étape 5, qui réutilisent les modules de l'étape 3).
 
 ## Développement
 
@@ -104,6 +109,7 @@ pytest projet_ecosysteme/etape1_neuroevolution
 pytest projet_ecosysteme/etape2_predateurs
 pytest projet_ecosysteme/etape3_renforcement
 pytest projet_ecosysteme/etape4_vision
+pytest projet_ecosysteme/etape5_memoire
 ```
 
 Voir [CONTRIBUTING.md](CONTRIBUTING.md) pour le flux de travail (branches, Conventional Commits, PR).
