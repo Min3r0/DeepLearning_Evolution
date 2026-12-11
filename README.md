@@ -1,0 +1,98 @@
+# 🌱 DeepLearning_Evolution
+
+[![CI](https://github.com/Min3r0/DeepLearning_Evolution/actions/workflows/ci.yml/badge.svg)](https://github.com/Min3r0/DeepLearning_Evolution/actions/workflows/ci.yml)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+
+**Apprendre le deep learning en regardant des créatures évoluer.**
+
+Un même monde 2D (arène, rochers, graines) est peuplé de créatures. À chaque étape, on remplace ou on
+améliore leur **cerveau**, et chaque étape introduit une notion du cours de deep learning : on *voit*
+l'apprentissage se produire à l'écran.
+
+![Proies (vert) et prédateurs (rouge) après 60 000 pas d'évolution](docs/assets/eco2_film.gif)
+
+## Parcours
+
+| # | Étape | Cerveau / méthode | Notions | Statut |
+|---|-------|-------------------|---------|--------|
+| 1 | [Neuroévolution](projet_ecosysteme/etape1_neuroevolution) | MLP 15→12→2, poids évolués par algorithme génétique | MLP, fonctions d'activation, neuroévolution | ✅ |
+| 2 | [Proies et prédateurs](projet_ecosysteme/etape2_predateurs) | deux espèces, reproduction continue (copies mutées) | Lotka-Volterra, co-évolution | ✅ |
+| 3 | Apprentissage par renforcement | DQN puis PPO, en PyTorch | perte, rétropropagation, descente de gradient | ⏳ |
+| 4 | Vision par pixels | CNN sur une image locale du monde | CNN | ⏳ |
+| 5 | Mémoire & saisons | GRU / LSTM | RNN, LSTM | ⏳ |
+| 6 | Neural Cellular Automata | organisme qui pousse et se régénère | CNN, rétropropagation | ⏳ |
+| 7 | World model | VAE + RNN, la créature « rêve » | autoencodeur | ⏳ |
+
+## Résultats en bref
+
+- **Étape 1** — en 60 générations (≈ 100 s CPU), les créatures passent de **5,7 à 34 graines** mangées en
+  moyenne ; le réflexe « tourner vers la graine » passe d'une corrélation de 0,37 à 0,96.
+- **Étape 2** — sur 60 000 pas, la fuite des proies et la poursuite des prédateurs émergent sans aucune
+  fonction de fitness ; les populations oscillent comme dans le modèle de Lotka-Volterra, et des duels
+  entre époques montrent une vraie course aux armements (prédateurs de 10k → 60k : 32 → 87 % de proies mangées).
+
+Le détail (règles, code, chiffres, figures) est dans la [documentation](docs/README.md).
+
+## Démarrage rapide
+
+```bash
+git clone https://github.com/Min3r0/DeepLearning_Evolution.git
+cd DeepLearning_Evolution
+python -m venv .venv
+# Windows : .venv\Scripts\activate   —   Linux / macOS : source .venv/bin/activate
+pip install -r requirements.txt
+
+# Étape 1 : regarder l'évolution en direct (pygame)
+cd projet_ecosysteme/etape1_neuroevolution
+python main.py                                            # cerveaux aléatoires
+python main.py --charger resultats/population_finale.npz  # population déjà entraînée
+
+# Étape 2 : l'écosystème proies / prédateurs
+cd ../etape2_predateurs
+python main.py --charger resultats/etat_final.npz
+```
+
+> [!NOTE]
+> Sous Windows avec un Python récent, `pip install pygame` peut échouer à la compilation.
+> Le projet utilise **`pygame-ce`** (même API, `import pygame`), qui fournit des wheels précompilées.
+
+## Organisation du dépôt
+
+```text
+DeepLearning_Evolution/
+├── projet_ecosysteme/
+│   ├── etape1_neuroevolution/   code, résultats de référence (resultats/) et tests de l'étape 1
+│   └── etape2_predateurs/       code, résultats de référence (resultats/) et tests de l'étape 2
+├── docs/                        notes de cours et notes d'étapes (exportées du coffre Obsidian)
+│   └── assets/                  figures et GIF
+├── .github/                     CI, Dependabot, modèles d'issues et de PR
+├── pyproject.toml               configuration ruff et pytest
+├── requirements.txt             dépendances d'exécution
+└── requirements-dev.txt         outils de développement (ruff, pytest, pre-commit)
+```
+
+Chaque étape est **autonome** (ses propres `config.py`, `monde.py`, `cerveau.py`…) : on lance les scripts
+depuis le dossier de l'étape. Tous les paramètres réglables sont dans `config.py`.
+
+## Développement
+
+```bash
+pip install -r requirements-dev.txt
+pre-commit install
+ruff check .
+pytest projet_ecosysteme/etape1_neuroevolution
+pytest projet_ecosysteme/etape2_predateurs
+```
+
+Voir [CONTRIBUTING.md](CONTRIBUTING.md) pour le flux de travail (branches, Conventional Commits, PR).
+
+## Stack
+
+Python · NumPy (réseaux de neurones vectorisés sur toute la population) · pygame-ce (visualiseur) ·
+Matplotlib + Pillow (figures et GIF). PyTorch arrivera à l'étape 3.
+
+## Licence
+
+[MIT](LICENSE) © 2026 Minero

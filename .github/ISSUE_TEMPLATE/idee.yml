@@ -1,0 +1,22 @@
+name: 💡 Idée / expérience
+description: Proposer une fonctionnalité, une nouvelle étape ou une expérience
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idee
+    attributes:
+      label: Idée
+      description: Que veux-tu ajouter ou tester ?
+    validations:
+      required: true
+  - type: textarea
+    id: notion
+    attributes:
+      label: Notion de deep learning visée
+      description: Quelle notion du cours cela permet-il d'explorer ?
+  - type: textarea
+    id: mesure
+    attributes:
+      label: Comment mesurer le résultat ?
+      description: Indicateurs, figures attendues…
