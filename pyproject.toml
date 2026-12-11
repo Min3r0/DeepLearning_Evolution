@@ -1,0 +1,27 @@
+[project]
+name = "deeplearning-evolution"
+version = "0.2.0"
+description = "Apprendre le deep learning en faisant évoluer des créatures dans un écosystème 2D."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Minero" }]
+
+# ---------------------------------------------------------------- Ruff (lint)
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+# E4/E7/E9 : erreurs de syntaxe et d'instructions ; F : pyflakes ; B : bugbear
+select = ["E4", "E7", "E9", "F", "B"]
+ignore = [
+  "E702",  # plusieurs instructions sur une ligne : style volontaire dans le code pédagogique
+  "E741",  # noms courts (l, I) utilisés comme dans les formules
+  "B905",  # zip() sans strict= : Python 3.10+ seulement, gardé lisible
+]
+
+# ---------------------------------------------------------------- Pytest
+[tool.pytest.ini_options]
+addopts = "-ra --import-mode=importlib"

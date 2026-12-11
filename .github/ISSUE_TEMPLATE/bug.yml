@@ -1,0 +1,33 @@
+name: 🐛 Bug
+description: Quelque chose ne fonctionne pas comme prévu
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: etape
+    attributes:
+      label: Étape concernée
+      options:
+        - Étape 1 — Neuroévolution
+        - Étape 2 — Proies et prédateurs
+        - Autre / général
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Que se passe-t-il ? Qu'attendais-tu ?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Pour reproduire
+      description: Commande lancée, paramètres de `config.py` modifiés…
+      render: shell
+  - type: textarea
+    id: environnement
+    attributes:
+      label: Environnement
+      description: OS, version de Python, sortie de `pip freeze | grep -iE "numpy|pygame|matplotlib"`
