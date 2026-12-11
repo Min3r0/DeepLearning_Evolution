@@ -22,9 +22,9 @@ statut: en cours
 | 1 | [Écosystème - Étape 1 - Neuroévolution](etape1-neuroevolution.md) | MLP 15→12→2, poids évolués par algorithme génétique | [Perceptron multicouche (MLP)](perceptron-multicouche-mlp.md), [Fonction d'activation](fonction-activation.md), [Neuroévolution](neuroevolution.md) | ✅ 2026-10-27 |
 | 2 | [Écosystème - Étape 2 - Proies et prédateurs](etape2-proies-predateurs.md) | deux espèces, reproduction naturelle continue (copies mutées), prairie à production fixe | [Lotka-Volterra](lotka-volterra.md), [Co-évolution](co-evolution.md), fitness implicite | ✅ 2026-10-27 |
 | 3 | [Écosystème - Étape 3 - Apprentissage par renforcement](etape3-renforcement.md) | une proie apprend par récompenses : DQN puis PPO (PyTorch), face aux prédateurs évolués de l'étape 2 | [Apprentissage par renforcement](apprentissage-renforcement.md), [Fonction de perte](fonction-perte.md), [Rétropropagation](retropropagation.md), [Descente de gradient](descente-gradient.md), [Optimiseur (torch.optim)](optimiseur-torch-optim.md) | ✅ 2026-12-11 |
-| 4 | Vision par pixels | CNN sur une image locale du monde | *CNN* | ⏳ |
+| 4 | [Écosystème - Étape 4 - Vision par pixels](etape4-vision.md) | la proie voit une image 32 × 32 ; acteur-critique convolutif entraîné par PPO (étape 3 réutilisée) | [CNN](cnn.md), convolution, carte de saillance | ✅ 2026-12-11 |
 | 5 | Mémoire & saisons | GRU / LSTM | *RNN*, *LSTM* | ⏳ |
-| 6 | Neural Cellular Automata | organisme qui pousse et se régénère | *CNN*, [Rétropropagation](retropropagation.md) | ⏳ |
+| 6 | Neural Cellular Automata | organisme qui pousse et se régénère | [CNN](cnn.md), [Rétropropagation](retropropagation.md) | ⏳ |
 | 7 | World model | VAE + RNN, la créature « rêve » | *Autoencodeur* | ⏳ |
 
 ```mermaid
@@ -39,6 +39,7 @@ flowchart LR
     style E1 fill:#3a9d5d,color:#fff
     style E2 fill:#3a9d5d,color:#fff
     style E3 fill:#3a9d5d,color:#fff
+    style E4 fill:#3a9d5d,color:#fff
 ```
 
 ## Résultats en bref
@@ -47,6 +48,7 @@ flowchart LR
 | 1 | de 5,7 à 34 graines par vie en 60 générations ; réflexe « vers la graine » de 0,37 à 0,96 |
 | 2 | fuite (−0,64) et poursuite (+0,40) émergentes sans fitness ; oscillations de Lotka-Volterra ; course aux armements |
 | 3 | sur 50 épisodes de test identiques : hasard 1,2 · neuroévolution (proies de l'étape 2) 8,1 · **DQN 11,4** · **PPO 14,6** graines |
+| 4 | mêmes épisodes, même PPO : capteurs 14,6 (sur 360° : 14,4) · pixels + MLP 24,5 · **pixels + CNN 27,0** graines ; mangée dans 22 % des épisodes au lieu de 44 % |
 
 ## Organisation des fichiers
 
@@ -63,18 +65,24 @@ DeepLearning_Evolution/
 │   │   ├── main.py  simulation_longue.py  duels.py  figures.py
 │   │   ├── resultats/   (stats.csv, etat_final.npz, film.npz, fossiles/, duels.csv)
 │   │   └── tests/
-│   └── etape3_renforcement/          ← code Python de l'étape 3 (PyTorch)
-│       ├── config.py  environnement.py  reseaux.py  dqn.py  ppo.py
-│       ├── evaluation.py  figures.py  main.py  extraire_cerveaux.py
-│       ├── resultats/   (dqn.pt, ppo.pt, *_episodes.csv, *_pertes.csv, evaluation.csv, cerveaux_etape2.npz)
+│   ├── etape3_renforcement/          ← code Python de l'étape 3 (PyTorch)
+│   │   ├── config.py  environnement.py  reseaux.py  dqn.py  ppo.py
+│   │   ├── evaluation.py  figures.py  main.py  extraire_cerveaux.py
+│   │   ├── resultats/   (dqn.pt, ppo.pt, *_episodes.csv, *_pertes.csv, evaluation.csv, cerveaux_etape2.npz)
+│   │   └── tests/
+│   └── etape4_vision/                ← code Python de l'étape 4 (importe les modules de l'étape 3)
+│       ├── config_vision.py  vision.py  reseaux_vision.py  ppo_vision.py  temoin_360.py
+│       ├── evaluation_vision.py  figures_vision.py  main.py
+│       ├── resultats/   (ppo_cnn.pt, ppo_mlp.pt, ppo_capteurs360.pt, journaux, evaluation.csv)
 │       └── tests/
 └── docs/                             ← notes (exportées du coffre Obsidian)
     ├── projet-ecosysteme-moc.md      ← cette note
-    ├── etape1-neuroevolution.md · etape2-proies-predateurs.md · etape3-renforcement.md
+    ├── etape1-neuroevolution.md · etape2-proies-predateurs.md · etape3-renforcement.md · etape4-vision.md
     ├── neuroevolution.md · lotka-volterra.md · co-evolution.md   ← fiches concept
     ├── apprentissage-renforcement.md · fonction-perte.md · retropropagation.md
     │   descente-gradient.md · optimiseur-torch-optim.md          ← fiches concept (étape 3)
-    └── assets/eco1_* · eco2_* · eco3_* (png|gif)                 ← figures
+    ├── cnn.md                                                    ← fiche concept (étape 4)
+    └── assets/eco1_* · eco2_* · eco3_* · eco4_* (png|gif)        ← figures
 ```
 
 ## Conventions du projet

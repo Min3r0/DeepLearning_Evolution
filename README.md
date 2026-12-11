@@ -20,7 +20,7 @@ l'apprentissage se produire à l'écran.
 | 1 | [Neuroévolution](projet_ecosysteme/etape1_neuroevolution) | MLP 15→12→2, poids évolués par algorithme génétique | MLP, fonctions d'activation, neuroévolution | ✅ |
 | 2 | [Proies et prédateurs](projet_ecosysteme/etape2_predateurs) | deux espèces, reproduction continue (copies mutées) | Lotka-Volterra, co-évolution | ✅ |
 | 3 | [Apprentissage par renforcement](projet_ecosysteme/etape3_renforcement) | DQN puis PPO, en PyTorch | perte, rétropropagation, descente de gradient | ✅ |
-| 4 | Vision par pixels | CNN sur une image locale du monde | CNN | ⏳ |
+| 4 | [Vision par pixels](projet_ecosysteme/etape4_vision) | PPO + réseau convolutif sur une image locale du monde | CNN, convolution, saillance | ✅ |
 | 5 | Mémoire & saisons | GRU / LSTM | RNN, LSTM | ⏳ |
 | 6 | Neural Cellular Automata | organisme qui pousse et se régénère | CNN, rétropropagation | ⏳ |
 | 7 | World model | VAE + RNN, la créature « rêve » | autoencodeur | ⏳ |
@@ -36,6 +36,9 @@ l'apprentissage se produire à l'écran.
 - **Étape 3** — une seule proie apprend par **renforcement** (récompense +1 par graine, −5 si elle meurt),
   face aux prédateurs évolués de l'étape 2. Après 1 M de pas (≈ 5 min CPU), **DQN** mange **11,4 graines**
   par épisode de test et **PPO 14,6** (2 M de pas, ≈ 4 min), contre 8,1 pour les proies évoluées de l'étape 2 et 1,2 au hasard.
+- **Étape 4** — la proie voit le monde sous forme d'**image** 32 × 32 (graines, obstacles, prédateurs) au lieu de
+  28 capteurs. Avec le même PPO, un **CNN** mange **27,0 graines** par épisode de test (un MLP sur les mêmes pixels :
+  24,5 ; les capteurs de l'étape 3 : 14,6). L'essentiel du gain vient de la richesse de l'image, le reste des convolutions.
 
 Le détail (règles, code, chiffres, figures) est dans la [documentation](docs/README.md).
 
@@ -60,6 +63,10 @@ python main.py --charger resultats/etat_final.npz
 # Étape 3 : la proie entraînée par renforcement (PyTorch)
 cd ../etape3_renforcement
 python main.py --agent ppo
+
+# Étape 4 : la proie qui voit en pixels (CNN)
+cd ../etape4_vision
+python main.py
 ```
 
 > [!NOTE]
@@ -73,7 +80,8 @@ DeepLearning_Evolution/
 ├── projet_ecosysteme/
 │   ├── etape1_neuroevolution/   code, résultats de référence (resultats/) et tests de l'étape 1
 │   ├── etape2_predateurs/       code, résultats de référence (resultats/) et tests de l'étape 2
-│   └── etape3_renforcement/     environnement de renforcement, agents PyTorch, résultats et tests de l'étape 3
+│   ├── etape3_renforcement/     environnement de renforcement, agents PyTorch, résultats et tests de l'étape 3
+│   └── etape4_vision/           vision par pixels : rendu de l'image, CNN, témoins, résultats et tests (réutilise l'étape 3)
 ├── docs/                        notes de cours et notes d'étapes (exportées du coffre Obsidian)
 │   └── assets/                  figures et GIF
 ├── .github/                     CI, Dependabot, modèles d'issues et de PR
@@ -83,7 +91,8 @@ DeepLearning_Evolution/
 ```
 
 Chaque étape est **autonome** (ses propres `config.py`, `monde.py`, `cerveau.py`…) : on lance les scripts
-depuis le dossier de l'étape. Tous les paramètres réglables sont dans `config.py`.
+depuis le dossier de l'étape. Tous les paramètres réglables sont dans `config.py` (`config_vision.py` à l'étape 4,
+qui réutilise les modules de l'étape 3).
 
 ## Développement
 
@@ -94,6 +103,7 @@ ruff check .
 pytest projet_ecosysteme/etape1_neuroevolution
 pytest projet_ecosysteme/etape2_predateurs
 pytest projet_ecosysteme/etape3_renforcement
+pytest projet_ecosysteme/etape4_vision
 ```
 
 Voir [CONTRIBUTING.md](CONTRIBUTING.md) pour le flux de travail (branches, Conventional Commits, PR).

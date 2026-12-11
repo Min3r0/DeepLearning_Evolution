@@ -18,12 +18,14 @@ from environnement import CAUSES, Mondes, charger_cerveaux_etape2, mlp_etape2
 ICI = os.path.dirname(os.path.abspath(__file__))
 
 
-def evaluer(politique, n_episodes=C.EVAL_EPISODES, graine=C.EVAL_GRAINE, predateurs=True, trajectoires=False):
+def evaluer(politique, n_episodes=C.EVAL_EPISODES, graine=C.EVAL_GRAINE, predateurs=True, trajectoires=False,
+            classe_mondes=Mondes):
     """Joue n_episodes épisodes EN PARALLÈLE (un monde par épisode, tirés avec la graine donnée),
-    sans exploration. -> liste de dicts (un par épisode) ;
+    sans exploration. classe_mondes permet de changer les « yeux » (étape 4 : MondesVision).
+    -> liste de dicts (un par épisode) ;
     avec trajectoires=True, chaque dict contient aussi les positions successives de la proie et des prédateurs."""
     cerveaux = charger_cerveaux_etape2()[0] if predateurs else None
-    env = Mondes(n_episodes, rng=np.random.default_rng(graine), predateurs=predateurs, cerveaux_preds=cerveaux)
+    env = classe_mondes(n_episodes, rng=np.random.default_rng(graine), predateurs=predateurs, cerveaux_preds=cerveaux)
     obs = env.reinitialiser()
     en_cours = np.ones(n_episodes, dtype=bool)
     resultats = [None] * n_episodes

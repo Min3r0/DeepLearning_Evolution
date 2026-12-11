@@ -63,13 +63,16 @@ def perte_ppo(ac, obs, actions, logp_ancien, avantages, retours, h):
                        fraction_clip=((ratio - 1).abs() > h["clip"]).float().mean().item())
 
 
-def entrainer(pas_total=None, graine=C.GRAINE_ALEATOIRE, h=None, journal=None, verbeux=True):
-    """Entraîne un ActeurCritique. Renvoie (réseau, épisodes terminés, mesures par mise à jour)."""
+def entrainer(pas_total=None, graine=C.GRAINE_ALEATOIRE, h=None, journal=None, verbeux=True,
+              classe_mondes=Mondes, fabrique_reseau=ActeurCritique):
+    """Entraîne un ActeurCritique. Renvoie (réseau, épisodes terminés, mesures par mise à jour).
+    classe_mondes et fabrique_reseau permettent de réutiliser PPO tel quel avec d'autres « yeux »
+    et un autre cerveau (étape 4 : image + réseau convolutif)."""
     h = dict(C.PPO, **(h or {}))
     pas_total = pas_total or h["pas_total"]
     torch.manual_seed(graine)
-    env = Mondes(h["n_mondes"], rng=np.random.default_rng(graine))
-    ac = ActeurCritique()
+    env = classe_mondes(h["n_mondes"], rng=np.random.default_rng(graine))
+    ac = fabrique_reseau()
     optimiseur = torch.optim.Adam(ac.parameters(), lr=h["lr"], eps=1e-5)
     B, T = env.B, h["pas_collecte"]
     obs = env.reinitialiser()

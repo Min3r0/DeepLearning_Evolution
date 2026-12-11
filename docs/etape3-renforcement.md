@@ -14,7 +14,7 @@ statut: terminé
 > **En une phrase**
 > Plus de population ni d'évolution : **une seule proie apprend** pendant des milliers d'épisodes, guidée par des **récompenses** (+1 par graine, −5 si elle meurt). Son réseau est corrigé par **[Descente de gradient](descente-gradient.md)** : une [Fonction de perte](fonction-perte.md) mesure l'erreur, la [Rétropropagation](retropropagation.md) de PyTorch calcule les gradients et un [optimiseur](optimiseur-torch-optim.md) (Adam) met à jour les poids. Face aux prédateurs **évolués à l'étape 2**, sur les mêmes 50 épisodes de test, **DQN** mange **11,4 graines** par épisode et **PPO 14,6**, contre **8,1** pour les proies évoluées de l'étape 2 et 1,2 au hasard.
 
-**Projet :** [Projet Écosystème - MOC](projet-ecosysteme-moc.md) · **Étape précédente :** [Écosystème - Étape 2 - Proies et prédateurs](etape2-proies-predateurs.md) · **Concepts :** [Apprentissage par renforcement](apprentissage-renforcement.md), [Fonction de perte](fonction-perte.md), [Rétropropagation](retropropagation.md), [Descente de gradient](descente-gradient.md), [Optimiseur (torch.optim)](optimiseur-torch-optim.md), [Tensor (PyTorch)](tensor-pytorch.md)
+**Projet :** [Projet Écosystème - MOC](projet-ecosysteme-moc.md) · **Étape précédente :** [Écosystème - Étape 2 - Proies et prédateurs](etape2-proies-predateurs.md) · **Étape suivante :** [Écosystème - Étape 4 - Vision par pixels](etape4-vision.md) · **Concepts :** [Apprentissage par renforcement](apprentissage-renforcement.md), [Fonction de perte](fonction-perte.md), [Rétropropagation](retropropagation.md), [Descente de gradient](descente-gradient.md), [Optimiseur (torch.optim)](optimiseur-torch-optim.md), [Tensor (PyTorch)](tensor-pytorch.md)
 **Code :** [`projet_ecosysteme/etape3_renforcement/`](../projet_ecosysteme/etape3_renforcement) (PR #10 DQN, PR #12 PPO)
 
 ![eco3_visualiseur_ppo](assets/eco3_visualiseur_ppo.png)
@@ -246,6 +246,7 @@ python figures.py              # figures dans docs/assets
 - **Plusieurs graines aléatoires** (au moins 3 par méthode) pour mesurer la variance d'entraînement.
 - **Prédateurs qui apprennent aussi** (PPO multi-agent) : une course aux armements par gradient, à comparer à la [Co-évolution](co-evolution.md) de l'étape 2.
 - **Dueling DQN, mémoire priorisée, n-step returns** : les améliorations classiques de DQN (*Rainbow*).
+- **Voir en pixels** plutôt qu'avec 28 capteurs : fait à l'[étape 4](etape4-vision.md) (CNN, 27,0 graines).
 - **Neuroévolution sur ce même environnement** (algorithme génétique de l'étape 1 sur des MLP 28 → 64 → 64 → 6) pour comparer à budget égal en nombre de pas.
 
 ## 10. Limites
