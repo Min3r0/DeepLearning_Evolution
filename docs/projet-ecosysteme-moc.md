@@ -1,0 +1,69 @@
+---
+title: Projet Écosystème - MOC
+aliases: [Projet Écosystème, Projet fil rouge, Écosystème]
+tags: [projet, moc, deep-learning, ecosysteme]
+type: projet
+créé: 2026-10-27
+statut: en cours
+---
+
+# 🌱 Projet Écosystème — carte du projet
+
+> [!NOTE]
+> **Idée**
+> Un **même monde 2D** (arène, rochers, graines) peuplé de créatures. À chaque étape on remplace ou on améliore leur **cerveau**, et chaque étape introduit une notion du cours de deep learning. On *voit* l'apprentissage se produire à l'écran.
+> Rattaché à [Deep Learning - MOC](deep-learning-moc.md) · chronologie détaillée dans *Historique du projet Deep Learning*.
+
+## Parcours
+
+| # | Étape | Cerveau / méthode | Notions du cours | Statut |
+|---|-------|-------------------|------------------|--------|
+| 1 | [Écosystème - Étape 1 - Neuroévolution](etape1-neuroevolution.md) | MLP 15→12→2, poids évolués par algorithme génétique | [Perceptron multicouche (MLP)](perceptron-multicouche-mlp.md), [Fonction d'activation](fonction-activation.md), [Neuroévolution](neuroevolution.md) | ✅ 2026-10-27 |
+| 2 | [Écosystème - Étape 2 - Proies et prédateurs](etape2-proies-predateurs.md) | deux espèces, reproduction naturelle continue (copies mutées), prairie à production fixe | [Lotka-Volterra](lotka-volterra.md), [Co-évolution](co-evolution.md), fitness implicite | ✅ 2026-10-27 |
+| 3 | Apprentissage par renforcement | DQN puis PPO, en PyTorch | *Fonction de perte*, *Rétropropagation*, *Descente de gradient*, *Optimiseur (torch.optim)* | ⏳ |
+| 4 | Vision par pixels | CNN sur une image locale du monde | *CNN* | ⏳ |
+| 5 | Mémoire & saisons | GRU / LSTM | *RNN*, *LSTM* | ⏳ |
+| 6 | Neural Cellular Automata | organisme qui pousse et se régénère | *CNN*, *Rétropropagation* | ⏳ |
+| 7 | World model | VAE + RNN, la créature « rêve » | *Autoencodeur* | ⏳ |
+
+```mermaid
+flowchart LR
+    E1["1 · Neuroévolution<br/>(sans gradient)"] --> E2["2 · Proies / prédateurs"]
+    E1 --> E3["3 · Renforcement<br/>(avec gradient)"]
+    E3 --> E4["4 · Vision CNN"]
+    E3 --> E5["5 · Mémoire RNN"]
+    E4 --> E7["7 · World model"]
+    E5 --> E7
+    E6["6 · Neural Cellular Automata"]
+    style E1 fill:#3a9d5d,color:#fff
+    style E2 fill:#3a9d5d,color:#fff
+```
+
+## Organisation des fichiers
+
+```text
+DeepLearning_Evolution/
+├── projet_ecosysteme/
+│   ├── etape1_neuroevolution/        ← code Python de l'étape 1
+│   │   ├── config.py  monde.py  cerveau.py  evolution.py  simulation.py
+│   │   ├── main.py  entrainement.py  figures.py  requirements.txt
+│   │   ├── resultats/   (stats.csv, champions.npz, population_finale.npz)
+│   │   └── tests/
+│   └── etape2_predateurs/            ← code Python de l'étape 2
+│       ├── config.py  monde.py  cerveau.py  mesures.py
+│       ├── main.py  simulation_longue.py  duels.py  figures.py
+│       ├── resultats/   (stats.csv, etat_final.npz, film.npz, fossiles/, duels.csv)
+│       └── tests/
+└── docs/                             ← notes (exportées du coffre Obsidian)
+    ├── projet-ecosysteme-moc.md      ← cette note
+    ├── etape1-neuroevolution.md · etape2-proies-predateurs.md
+    ├── neuroevolution.md · lotka-volterra.md · co-evolution.md   ← fiches concept
+    └── assets/eco1_*.png|gif · eco2_*.png|gif                    ← figures
+```
+
+## Conventions du projet
+- **Dépendances** : `numpy`, `pygame-ce`, `matplotlib`, `pillow` (même `.venv` pour toutes les étapes).
+- **Langue** : code et commentaires en français, pour que le code se lise comme la doc.
+- **Reproductibilité** : graine aléatoire fixée dans `config.py` (`GRAINE_ALEATOIRE = 42`). Les résultats documentés peuvent donc être reproduits à l'identique.
+- **Documentation** : chaque étape a sa note (objectif, règles, code, résultats chiffrés, expériences à tenter), et chaque action est consignée dans *Historique du projet Deep Learning*.
+- **Figures** : préfixe `eco<numéro d'étape>_` dans `docs/assets/`.
