@@ -1,6 +1,6 @@
 # Dépendances d'exécution, communes à toutes les étapes du projet Écosystème
 numpy>=1.24
-pygame-ce>=2.5  # fork de pygame, même API (import pygame), avec des wheels pour les Python récents
+pygame-ce>=2.5.8  # fork de pygame, même API (import pygame), avec des wheels pour les Python récents
 matplotlib>=3.10.9
 pillow>=12.3.0
 torch>=2.4  # à partir de l'étape 3 ; version CPU plus légère : --index-url https://download.pytorch.org/whl/cpu
